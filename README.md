@@ -38,4 +38,5 @@ npm run dev                  # http://localhost:3000
 - `opengraph-image.tsx` 동적 OG 이미지 (한글 폰트 서브셋)
 - `robots.ts` (프리뷰 배포는 색인 차단), `sitemap.ts`, `manifest.ts`
 - JSON-LD: RealEstateAgent + WebSite (+ Event, 확정 시)
-- 이미지 없는 텍스트 LCP, `next/font` 자체 호스팅, 정적 생성(SSG)
+- 연출 이미지 `public/images/*.webp`(나노바나나 생성, 실존 인물·단지 아님, 원본 webp 를 next/image 가 AVIF/WebP 로 변환), 대표 사진 `speaker.webp` 는 실제 사진만 넣는다
+- `next/font` 자체 호스팅, 정적 생성(SSG)
