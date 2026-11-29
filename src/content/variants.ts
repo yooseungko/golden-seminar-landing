@@ -19,7 +19,6 @@ export interface VariantConfig {
   hypothesis: string;
   hero: {
     theme: "light" | "dark";
-    eyebrow: string;
     headline: string[]; // 줄바꿈 단위
     sub: string;
     primaryCta: string;
@@ -40,7 +39,6 @@ export const variants: Record<Variant, VariantConfig> = {
       "검증 가능한 실적과 30년 경력을 먼저 보여주면 신뢰가 형성되어 신청 전환율이 높아진다.",
     hero: {
       theme: "light",
-      eyebrow: "황금부동산중개법인 투자 세미나 · 2026년 12월 서울",
       headline: ["30년 현장이 고른", "서울의 다음 투자처"],
       sub: "성수·강남·용산의 실거래 경험과 시행 참여 실적을 바탕으로, 지금 검토할 만한 투자 물건지와 그 위험 요소까지 한 자리에서 설명합니다.",
       primaryCta: "세미나 참가 신청",
@@ -58,7 +56,6 @@ export const variants: Record<Variant, VariantConfig> = {
       "투자자가 가진 질문(무엇을, 언제, 어떤 위험으로)에 답하는 프로그램을 먼저 보여주고 신청 폼을 첫 화면에 두면 신청 전환율이 높아진다.",
     hero: {
       theme: "dark",
-      eyebrow: "2026년 12월 · 서울 · 사전 신청제",
       headline: ["정보는 많고 확신은 적을 때,", "기준이 되는 세 시간"],
       sub: "어디에, 어떤 구조로, 어떤 위험을 감수하고 투자할지. 30년간 서울 핵심 입지를 중개해 온 현장 전문가가 실제 물건지로 답합니다.",
       primaryCta: "좌석 확보하기",

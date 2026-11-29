@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { company } from "@/content/site";
+import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침",
@@ -20,8 +21,9 @@ export default function Privacy() {
   ];
   return (
     <main className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-      <Link href="/" className="text-sm text-muted underline underline-offset-2">
-        ← 세미나 안내로 돌아가기
+      <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted underline underline-offset-2">
+        <Icon name="arrow-left" />
+        세미나 안내로 돌아가기
       </Link>
       <h1 className="mt-8 font-serif text-3xl font-bold">개인정보처리방침</h1>
       <p className="mt-4 text-ink-2">
