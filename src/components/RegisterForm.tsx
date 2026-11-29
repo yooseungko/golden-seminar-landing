@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { trackEvent } from "@/lib/track";
 import type { Variant } from "@/content/variants";
 
-const INTERESTS = ["서울 핵심지 주거 매입", "시행·개발 초기 투자", "재개발 투자", "자산·자금 컨설팅"];
+const INTERESTS = ["서울 핵심지 주거 매입", "시행·개발 초기 투자", "재개발 투자", "자산·자금 컨설팅", "일반 지역 공개 세미나 안내"];
 const BUDGETS = ["선택 안 함", "10억 원 미만", "10억~30억 원", "30억~50억 원", "50억 원 이상"];
 
 type Status = "idle" | "submitting" | "done" | "error";
@@ -178,9 +178,9 @@ export function RegisterForm({
         <legend className={label}>
           관심 분야 <span className={`text-xs font-normal ${hint}`}>(복수 선택)</span>
         </legend>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
           {INTERESTS.map((i) => (
-            <label key={i} className={`flex cursor-pointer items-center gap-2 rounded-sm border px-3 py-2.5 text-sm ${dark ? "border-line-dark" : "border-line"} has-[:checked]:border-bronze`}>
+            <label key={i} className={`flex cursor-pointer items-center gap-2 rounded-sm border px-3 py-2.5 text-sm min-[400px]:last:col-span-2 ${dark ? "border-line-dark" : "border-line"} has-[:checked]:border-bronze`}>
               <input type="checkbox" name="interests" value={i} className="accent-bronze" />
               {i}
             </label>
@@ -241,7 +241,7 @@ export function RegisterForm({
       >
         {status === "submitting" ? "접수 중…" : "참가 신청하기"}
       </button>
-      <p className={`text-center text-xs ${hint}`}>참가비 무료 · 투자 권유나 계약 강요는 없습니다.</p>
+      <p className={`text-center text-xs ${hint}`}>참가비 1인 30만 원 · 계약 시 제외 · 투자 권유나 계약 강요는 없습니다.</p>
     </form>
   );
 }

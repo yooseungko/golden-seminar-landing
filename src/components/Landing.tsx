@@ -1,40 +1,44 @@
-import { variants, type SectionKey, type Variant } from "@/content/variants";
+import { Fragment } from "react";
+import { variants, type ChapterKey, type Variant } from "@/content/variants";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Footer } from "./Footer";
 import { MobileCta } from "./MobileCta";
 import { CtaTracker } from "./CtaTracker";
-import { Deals, Development, Districts, Faq, Info, Insight, Program, Register, Speaker, Stats } from "./Sections";
+import { RevealObserver } from "./RevealObserver";
+import { Beyond, DealHook, Districts, Interlude, Origin, Proof, Questions, Register, Seminar } from "./Sections";
 
 export function Landing({ variant }: { variant: Variant }) {
   const config = variants[variant];
-  const dark = config.hero.theme === "dark";
+  const hasDealHook = config.chapters.includes("deal");
 
-  const render: Record<SectionKey, () => React.ReactNode> = {
-    stats: () => <Stats />,
-    insight: () => <Insight />,
-    program: () => <Program dark={variant === "b"} />,
-    speaker: () => <Speaker />,
-    deals: () => <Deals />,
-    districts: () => <Districts />,
-    development: () => <Development />,
-    info: () => <Info />,
-    faq: () => <Faq />,
-    register: () => <Register config={config} />,
+  const render: Record<ChapterKey, (no: number) => React.ReactNode> = {
+    deal: (no) => <DealHook no={no} />,
+    question: (no) => <Questions no={no} />,
+    origin: (no) => <Origin no={no} />,
+    districts: (no) => <Districts no={no} />,
+    proof: (no) => <Proof no={no} showDeals={!hasDealHook} />,
+    beyond: (no) => <Beyond no={no} />,
+    seminar: (no) => <Seminar no={no} />,
+    register: (no) => <Register no={no} config={config} />,
   };
 
   return (
     <>
-      <Header cta={config.hero.primaryCta} dark={dark} />
+      <Header cta={config.hero.primaryCta} chapters={config.chapters} />
       <main data-variant={variant}>
         <Hero config={config} />
-        {config.sections.map((key) => (
-          <div key={key}>{render[key]()}</div>
+        {config.chapters.map((key, i) => (
+          <Fragment key={key}>
+            {render[key](i + 1)}
+            {config.interlude.after === key && <Interlude image={config.interlude.image} line={config.interlude.line} />}
+          </Fragment>
         ))}
       </main>
       <Footer />
       <MobileCta label={config.hero.primaryCta} />
       <CtaTracker variant={variant} />
+      <RevealObserver />
     </>
   );
 }

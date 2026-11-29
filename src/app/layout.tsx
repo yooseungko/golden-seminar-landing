@@ -1,21 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import { Cormorant_Garamond, Noto_Serif_KR } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL, company, seminar } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-const notoSans = Noto_Sans_KR({
-  variable: "--font-noto-sans",
-  weight: ["400", "500", "700"],
+/** 영문 디스플레이(장 제목·숫자) */
+const display = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
 
+/** 한글 제목 명조. 본문은 Pretendard(자체 호스팅, 유니코드 범위별 분할) */
 const notoSerif = Noto_Serif_KR({
   variable: "--font-noto-serif",
-  weight: ["500", "700"],
+  weight: ["300", "400", "500"],
   subsets: ["latin"],
   display: "swap",
   preload: false,
@@ -23,7 +27,7 @@ const notoSerif = Noto_Serif_KR({
 
 const title = `${seminar.title} | ${company.name}`;
 const description =
-  "30년 경력 황유정 대표와 함께하는 서울 핵심 입지 투자 세미나. 성수·강남·용산 실거래 사례, 시행·개발 투자 구조와 위험, 현재 검토 중인 투자 물건지를 소개합니다. 2026년 12월 서울, 사전 신청제.";
+  "30년 경력 황유정 대표와 함께하는 서울 핵심 입지 투자 세미나. 성수·강남·용산 실거래 사례, 시행·개발 투자 구조와 위험, 상급지의 저평가 물건을 소개합니다. 2026년 12월 서울, 사전 신청제(참가비 30만 원, 계약 시 제외).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -69,14 +73,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1b2c",
+  themeColor: "#16191e",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${notoSans.variable} ${notoSerif.variable}`}>
+    <html lang="ko" className={`${display.variable} ${notoSerif.variable}`} suppressHydrationWarning>
+      <head>
+        {/* JS 가 있을 때만 스크롤 등장 연출을 켠다(없으면 내용이 그대로 보인다) */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="antialiased">
         <JsonLd />
         {children}

@@ -43,7 +43,7 @@ export function JsonLd() {
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       inLanguage: "ko-KR",
-      isAccessibleForFree: true,
+      isAccessibleForFree: false,
       ...(seminar.capacity > 0 ? { maximumAttendeeCapacity: seminar.capacity } : {}),
       location: {
         "@type": "Place",
@@ -56,7 +56,7 @@ export function JsonLd() {
       offers: {
         "@type": "Offer",
         url: `${SITE_URL}/#register`,
-        price: 0,
+        price: seminar.feeAmount,
         priceCurrency: "KRW",
         availability: "https://schema.org/InStock",
         validFrom: "2026-11-30T00:00:00+09:00",

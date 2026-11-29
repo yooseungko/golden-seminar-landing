@@ -1,36 +1,61 @@
 import type { ReactNode } from "react";
 
-/** 섹션 틀. 제목 위 라벨(eyebrow)은 두지 않는다 — 제목이 스스로 말하게 한다. */
-export function Section({
+type Tone = "paper" | "ivory" | "navy";
+
+/**
+ * 이야기의 한 장. 머리는 "번호 · 영문 키워드" → 큰 영문 → 한글 제목 → 리드 순서로 읽힌다.
+ */
+export function Chapter({
   id,
+  no,
+  en,
   title,
   lead,
   children,
-  tone = "ivory",
-  aside,
+  tone = "paper",
+  align = "left",
 }: {
   id?: string;
+  no?: number;
+  en?: string;
   title?: ReactNode;
   lead?: ReactNode;
   children: ReactNode;
-  tone?: "ivory" | "paper" | "navy";
-  /** 제목 오른쪽(데스크톱)에 둘 보조 요소 */
-  aside?: ReactNode;
+  tone?: Tone;
+  align?: "left" | "center";
 }) {
-  const bg = tone === "navy" ? "bg-navy text-ivory" : tone === "paper" ? "bg-paper" : "bg-ivory";
-  const leadColor = tone === "navy" ? "text-ivory/72" : "text-ink-2";
+  const dark = tone === "navy";
+  const bg = dark ? "bg-navy text-ivory" : tone === "ivory" ? "bg-ivory" : "bg-paper";
+  const center = align === "center";
   return (
-    <section id={id} className={`${bg} scroll-mt-16 px-4 pt-24 pb-20 sm:px-6 md:pt-32 md:pb-28`}>
+    <section id={id} className={`${bg} scroll-mt-16 px-4 pt-24 pb-24 sm:px-6 md:pt-36 md:pb-36`}>
       <div className="mx-auto max-w-6xl">
-        {title && (
-          <header className="mb-12 grid gap-6 md:mb-16 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-            <div className="max-w-3xl">
-              <h2 className="font-serif text-[1.875rem] leading-[1.25] font-bold tracking-[-0.02em] text-balance md:text-[2.625rem]">
+        {(en || title) && (
+          <header className={`mb-14 md:mb-20 ${center ? "mx-auto max-w-3xl text-center" : "max-w-4xl"}`} data-reveal>
+            {en && (
+              <p className={`eyebrow flex items-center gap-4 ${center ? "justify-center" : ""} ${dark ? "text-bronze-soft" : "text-bronze"}`}>
+                <span aria-hidden className={`h-px w-8 ${dark ? "bg-bronze-soft/60" : "bg-bronze/60"}`} />
+                <span>{no !== undefined ? `Chapter ${String(no).padStart(2, "0")}` : en}</span>
+              </p>
+            )}
+            {en && (
+              <p
+                aria-hidden
+                className="mt-5 font-display text-[clamp(2.5rem,11.5vw,4.5rem)] leading-[0.95] font-light tracking-[0.02em] text-balance md:text-[clamp(4.5rem,8vw,6.5rem)]"
+              >
+                {en}
+              </p>
+            )}
+            {title && (
+              <h2 className="mt-6 font-serif text-[1.625rem] leading-[1.45] font-normal tracking-[-0.02em] text-balance md:text-[2.125rem]">
                 {title}
               </h2>
-              {lead && <p className={`mt-5 max-w-[42rem] text-base leading-[1.75] md:text-lg ${leadColor}`}>{lead}</p>}
-            </div>
-            {aside}
+            )}
+            {lead && (
+              <p className={`mt-5 max-w-[40rem] text-base leading-[1.85] md:text-[1.0625rem] ${center ? "mx-auto" : ""} ${dark ? "text-ivory/72" : "text-ink-2"}`}>
+                {lead}
+              </p>
+            )}
           </header>
         )}
         {children}
