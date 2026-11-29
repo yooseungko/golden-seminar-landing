@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 서울 핵심 입지 투자 세미나 2027 — 랜딩 (A/B)
 
-## Getting Started
+황금부동산중개법인 투자 세미나 신청 랜딩 페이지. Next.js 15 App Router · Tailwind CSS v4 · Vercel.
 
-First, run the development server:
+## 실행
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # 값 채우기
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## A/B 테스트 구조
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 경로 | 설명 |
+| --- | --- |
+| `/` | `src/middleware.ts` 가 방문자를 A/B 로 나눠 `/a` 또는 `/b` 로 rewrite (URL 은 `/` 유지, 쿠키 `ab_variant` 30일) |
+| `/?v=a`, `/?v=b` | 특정 안 강제 노출 (QA, 광고 소재별 고정 링크) |
+| `/a`, `/b` | 미리보기용 직접 경로 (canonical = `/`, robots.txt 에서 차단) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- B안 비율: 환경변수 `AB_SPLIT_B` (기본 0.5)
+- 안별 카피·섹션 순서: `src/content/variants.ts`
+- 측정 이벤트 (Vercel Analytics + GA4/GTM/Meta Pixel 이 있으면 함께): `landing_view`, `cta_click`, `register_form_start`, `seminar_register` — 모두 `variant` 속성 포함
+- 신청 데이터에도 `variant`, `placement`, UTM 이 함께 저장됨
 
-## Learn More
+## 콘텐츠 수정
 
-To learn more about Next.js, take a look at the following resources:
+- 세미나 일시·장소·정원: `src/content/site.ts` 의 `seminar` 블록. 확정 후 `confirmed: true` 로 바꾸면 TBD 표시가 사라지고 Event 구조화 데이터(JSON-LD)가 출력됨
+- 유명인 고객 실명: `SHOW_CLIENT_NAMES` (기본 `false`). 당사자 동의·법률 검토 후에만 켤 것
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 신청 접수
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`POST /api/register` → 서버 검증 → `REGISTRATION_WEBHOOK_URL` 로 JSON 전달 (Google Apps Script → 구글 시트, Slack, Make 등). 웹훅이 없으면 서버 로그에만 기록.
 
-## Deploy on Vercel
+## SEO
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `metadata` API (title·description·OG·Twitter·canonical·verification), `lang="ko"`
+- `opengraph-image.tsx` 동적 OG 이미지 (한글 폰트 서브셋)
+- `robots.ts` (프리뷰 배포는 색인 차단), `sitemap.ts`, `manifest.ts`
+- JSON-LD: RealEstateAgent + WebSite (+ Event, 확정 시)
+- 이미지 없는 텍스트 LCP, `next/font` 자체 호스팅, 정적 생성(SSG)
