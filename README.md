@@ -48,7 +48,7 @@ npm run dev                  # http://localhost:3000
 ## SEO
 
 - `metadata` API (title·description·OG·Twitter·canonical·verification), `lang="ko"`
-- `opengraph-image.tsx` 동적 OG 이미지 (한글 폰트 서브셋)
+- `opengraph-image.jpg`·`twitter-image.jpg` 소셜 공유 이미지(1200×630). 원본은 `scripts/og/og.html`, 다시 만들기 `node scripts/og/render.mjs`
 - `robots.ts` (프리뷰 배포는 색인 차단), `sitemap.ts`, `manifest.ts`
 - JSON-LD: RealEstateAgent + WebSite (+ Event, 확정 시)
 - 연출 이미지 `public/images/*.webp`(나노바나나 생성, 실존 인물·단지 아님, 원본 webp 를 next/image 가 AVIF/WebP 로 변환), 대표 사진 `speaker.webp` 는 실제 사진만 넣는다

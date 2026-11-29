@@ -49,7 +49,7 @@ export function JsonLd() {
         name: seminar.venueName,
         address: { "@type": "PostalAddress", streetAddress: seminar.venueAddress, addressCountry: "KR" },
       },
-      image: [`${SITE_URL}/opengraph-image`],
+      image: [`${SITE_URL}/opengraph-image.jpg`],
       organizer: { "@id": `${SITE_URL}/#organization` },
       performer: { "@type": "Person", name: company.ceo.name },
       offers: {
