@@ -31,9 +31,11 @@ export function Hero({ config }: { config: VariantConfig }) {
         >
           <div className="max-w-3xl">
             <p className="eyebrow text-[0.75rem] text-ivory/75 md:text-[0.8125rem]">{hero.eyebrow}</p>
-            <p aria-hidden className="mt-6 font-display text-[3.25rem] leading-[0.98] font-light tracking-[0.01em] sm:text-[4.75rem] md:text-[6rem]">
+            <p aria-hidden className={`mt-6 font-display leading-[0.98] font-light tracking-[0.01em] text-[clamp(2.75rem,12.5vw,4.75rem)] ${
+                hero.inlineForm ? "md:text-[5.25rem] lg:text-[clamp(4rem,5.6vw,6rem)]" : "md:text-[6rem]"
+              }`}>
               {hero.display.map((l, i) => (
-                <span key={l} className={`block ${i === 1 ? "italic" : ""}`}>
+                <span key={l} className={`block whitespace-nowrap ${i === 1 ? "italic" : ""}`}>
                   {l}
                 </span>
               ))}
@@ -100,7 +102,7 @@ function FactsBar() {
     { v: stats[2].value, u: stats[2].unit, l: "2025 시행·투자 거래액(약)" },
     { v: deals[0].price.replace(/억 원$/, ""), u: "억 원", l: "2025 최고 중개가" },
     { v: stats[3].value, u: stats[3].unit, l: "핵심 거점" },
-    { v: "3", u: "시간", l: seminar.fee.split(" ")[0] + " · 사전 신청제" },
+    { v: "30", u: "만 원", l: "참가비 · 계약 시 제외" },
   ];
   return (
     <section aria-label="핵심 사실" className="border-b border-line bg-paper px-4 sm:px-6">
@@ -112,7 +114,7 @@ function FactsBar() {
               i >= 2 ? "border-t sm:border-t-0" : ""
             } ${i >= 3 ? "sm:border-t lg:border-t-0" : ""}`}
           >
-            <dd className="font-display text-[2.25rem] leading-none font-normal tabular-nums md:text-[2.5rem]">
+            <dd className="font-display text-[2.25rem] leading-none font-normal whitespace-nowrap tabular-nums md:text-[2.5rem]">
               {it.v}
               <span className="ml-1 font-sans text-sm font-medium">{it.u}</span>
             </dd>

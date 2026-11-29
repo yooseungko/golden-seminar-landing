@@ -2,7 +2,7 @@ export type Variant = "a" | "b";
 
 /** 이야기의 장(章). 순서대로 01, 02 … 번호가 붙고 머리 목차에도 쓰인다 */
 export type ChapterKey =
-  | "deal" // 후킹: 290억 계약 테이블
+  | "deal" // 후킹: 2025년 290억 원 계약
   | "question" // 후킹: 투자자의 세 가지 질문
   | "origin" // 1995년부터 30년
   | "districts" // 세 권역
@@ -44,9 +44,9 @@ export const variants: Record<Variant, VariantConfig> = {
       "실제 계약 장면(2025년 290억 원 거래)으로 시작해 30년의 이야기로 이어 가면, 신뢰와 궁금증이 함께 생겨 신청 전환율이 높아진다.",
     hero: {
       eyebrow: "Private Seminar · 2027",
-      display: ["Thirty Years", "at the Table"],
-      headline: ["가격이 정해지는 자리에", "30년간 앉아 있었습니다"],
-      sub: "성수·강남·용산의 계약 테이블에서 직접 본 것들. 지금 검토할 만한 물건지와 그 위험까지, 한 번의 세미나로 정리해 드립니다.",
+      display: ["Undervalued,", "in Prime Seoul"],
+      headline: ["30년 현장이 먼저 알아본", "상급지의 저평가 물건"],
+      sub: "성수·강남·용산에서 아직 가격이 다 반영되지 않았다고 판단한 물건을, 서울 최상위 거래를 이끌어 온 현장의 눈으로 골라 소개합니다. 위험 요소까지 함께 설명합니다.",
       primaryCta: "세미나 참가 신청",
       secondaryCta: "이야기 시작하기",
       inlineForm: false,
@@ -54,8 +54,8 @@ export const variants: Record<Variant, VariantConfig> = {
     },
     interlude: { after: "districts", image: "hero-b", line: "가격은 소문이 아니라, 거래가 만듭니다." },
     chapters: ["deal", "origin", "districts", "proof", "beyond", "seminar", "register"],
-    registerTitle: "그 테이블의 이야기를 들으러 오세요",
-    registerSub: "좌석이 한정되어 사전 신청자에 한해 입장하실 수 있습니다. 확정 안내는 연락처로 드립니다.",
+    registerTitle: "상급지의 저평가 물건, 먼저 만나 보세요",
+    registerSub: "참가비는 1인 30만 원이며, 세미나 이후 계약하시면 비용에서 제외해 드립니다. 좌석이 한정되어 사전 신청자에 한해 입장하실 수 있습니다.",
   },
   b: {
     id: "b",
@@ -75,13 +75,13 @@ export const variants: Record<Variant, VariantConfig> = {
     interlude: { after: "origin", image: "hero-a", line: "질문의 답은 늘 현장에 있었습니다." },
     chapters: ["question", "seminar", "origin", "districts", "proof", "beyond", "register"],
     registerTitle: "지금 신청하고 좌석을 확보하세요",
-    registerSub: "신청은 1분이면 끝납니다. 일정·장소 확정 안내와 세미나 전날 리마인드 문자를 보내드립니다.",
+    registerSub: "참가비는 1인 30만 원이며, 세미나 이후 계약하시면 비용에서 제외해 드립니다. 일정·장소 확정 안내는 연락처로 드립니다.",
   },
 };
 
 /** 장 머리: 영문 키워드 · 한글 제목 · 목차 이름 */
 export const chapterMeta: Record<ChapterKey, { en: string; title: string; nav: string }> = {
-  deal: { en: "The Deal", title: "2025년 6월, 성수의 한 계약 테이블", nav: "계약" },
+  deal: { en: "The Deal", title: "2025년 6월, 성수에서 있었던 한 계약", nav: "계약" },
   question: { en: "Three Questions", title: "투자 전에, 누구나 이 질문 앞에 섭니다", nav: "질문" },
   origin: { en: "Since 1995", title: "자산관리 상담실에서 시작된 30년", nav: "30년" },
   districts: { en: "Three Districts", title: "세 지역, 서로 다른 가치", nav: "세 권역" },

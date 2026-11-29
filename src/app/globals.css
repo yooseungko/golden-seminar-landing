@@ -47,6 +47,14 @@ body {
   outline-offset: 2px;
 }
 
+/* 한글 줄바꿈: 어절 단위(keep-all) + 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한두 글자만 남지 않게 */
+@layer base {
+  h1, h2, h3, h4, summary, legend { text-wrap: balance; }
+  p, li, dd, dt, label, figcaption { text-wrap: pretty; }
+}
+/* 줄이 바뀌면 안 되는 묶음(숫자+단위, 날짜, 이름 등) */
+.nowrap { white-space: nowrap; }
+
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
 /* 영문 작은 머리말: 번호 · 키워드 */

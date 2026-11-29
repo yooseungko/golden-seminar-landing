@@ -41,7 +41,7 @@ export function Chapter({
             {en && (
               <p
                 aria-hidden
-                className="mt-5 font-display text-[3rem] leading-[0.95] font-light tracking-[0.02em] sm:text-[4.5rem] md:text-[6.5rem]"
+                className="mt-5 font-display text-[clamp(2.5rem,11.5vw,4.5rem)] leading-[0.95] font-light tracking-[0.02em] text-balance md:text-[clamp(4.5rem,8vw,6.5rem)]"
               >
                 {en}
               </p>

@@ -6,6 +6,7 @@ import {
   development,
   districts,
   faqs,
+  premium,
   program,
   seminar,
   stats,
@@ -18,7 +19,7 @@ import { Icon } from "./Icon";
 import { RegisterForm } from "./RegisterForm";
 
 const TBD = () => (
-  <span className="ml-2 inline-block rounded-sm border border-danger/40 bg-danger/5 px-1.5 py-0.5 align-middle font-sans text-[10px] font-bold tracking-wider text-danger">
+  <span className="ml-2 inline-block whitespace-nowrap rounded-sm border border-danger/40 bg-danger/5 px-1.5 py-0.5 align-middle font-sans text-[10px] font-bold tracking-wider text-danger">
     TBD
   </span>
 );
@@ -26,14 +27,14 @@ const TBD = () => (
 /** 각 문단이 차례로 떠오르도록 지연을 준다 */
 const delay = (i: number) => ({ "--reveal-delay": `${i * 120}ms` }) as React.CSSProperties;
 
-/* ───────────── 후킹 A: 계약 테이블 ───────────── */
+/* ───────────── 후킹 A: 2025년 290억 원 계약 ───────────── */
 export function DealHook({ no }: { no: number }) {
   const top = deals[0];
   const rest = deals.slice(1);
   const story = [
     `${top.area}. 한 세대가 ${top.price}에 계약됐습니다. ${top.note}였습니다.`,
-    "기사에는 숫자만 남았습니다. 하지만 그 가격이 왜 가능했는지, 어떤 조건이 맞아떨어졌는지는 계약 테이블에 앉은 사람만 압니다.",
-    "그 자리에 저희가 있었습니다. 이번 세미나는 그 테이블에서 본 것을 투자자의 언어로 정리해 드리는 자리입니다.",
+    "기사에는 숫자만 남았습니다. 하지만 그 가격이 왜 가능했는지, 어떤 조건이 맞아떨어졌는지는 거래를 직접 이끈 사람만 압니다.",
+    "그 거래를 저희가 중개했습니다. 이번 세미나에서는 같은 눈으로, 아직 가격이 다 반영되지 않았다고 본 상급지 물건을 골라 소개합니다.",
   ];
   return (
     <Chapter id="deal" no={no} en={chapterMeta.deal.en} title={chapterMeta.deal.title}>
@@ -42,7 +43,7 @@ export function DealHook({ no }: { no: number }) {
           <p className="text-sm text-bronze">
             {top.region} · {top.property}
           </p>
-          <p className="mt-4 font-display leading-none font-light tabular-nums">
+          <p className="mt-4 font-display leading-none font-light whitespace-nowrap tabular-nums">
             <span className="text-[6.5rem] md:text-[9.5rem]">{top.price.replace(/억 원$/, "")}</span>
             <span className="ml-2 font-sans text-2xl font-normal md:text-3xl">억 원</span>
           </p>
@@ -72,7 +73,7 @@ export function DealHook({ no }: { no: number }) {
                   {SHOW_CLIENT_NAMES && clientNameNotes[i] && <p className="mt-1 text-sm text-ink-2">{clientNameNotes[i]}</p>}
                   <p className="mt-1.5 text-xs text-muted">출처 {d.source}</p>
                 </div>
-                <p className="font-display text-[2.75rem] leading-none font-light tabular-nums md:text-right">
+                <p className="font-display text-[2.75rem] leading-none font-light whitespace-nowrap tabular-nums md:text-right">
                   {d.price.replace(/억 원$/, "")}
                   <span className="ml-1 font-sans text-base">억 원</span>
                 </p>
@@ -143,9 +144,9 @@ export function Origin({ no }: { no: number }) {
         </div>
       </div>
 
-      <ol className="mt-20 grid gap-0 border-t border-ink sm:grid-cols-2 lg:grid-cols-5 md:mt-28">
+      <ol className="mt-20 grid gap-x-8 border-t border-ink sm:grid-cols-2 md:mt-28 xl:grid-cols-5 xl:gap-x-0">
         {timeline.map(([y, t], i) => (
-          <li key={y} data-reveal style={delay(i)} className="border-b border-line py-6 lg:border-b-0 lg:border-l lg:px-5 lg:first:border-l-0 lg:first:pl-0">
+          <li key={y} data-reveal style={delay(i)} className="border-b border-line py-6 xl:border-b-0 xl:border-l xl:px-5 xl:first:border-l-0 xl:first:pl-0">
             <p className="font-display text-[2.25rem] leading-none font-light text-bronze tabular-nums">{y}</p>
             <p className="mt-3 text-sm leading-[1.7] text-ink-2">{t}</p>
           </li>
@@ -166,11 +167,12 @@ export function Districts({ no }: { no: number }) {
               <Photo name={`district-${d.en.toLowerCase()}`} alt={`${d.name} 권역을 표현한 이미지`} ratio="4/5" sizes="(min-width: 768px) 50vw, 100vw" />
             </div>
             <div data-reveal style={delay(1)}>
-              <p className="font-display text-[3.25rem] leading-none font-light tracking-[0.08em] text-ink/90 md:text-[5.5rem]">{d.en}</p>
-              <h3 className="mt-6 font-serif text-[1.5rem] leading-[1.5] md:text-[1.75rem]">
-                {d.name}
-                <span className="mx-3 text-line">|</span>
-                <span className="text-ink-2">{d.lead}</span>
+              <p className="font-display text-[clamp(2.75rem,12vw,3.5rem)] leading-none font-light tracking-[0.06em] whitespace-nowrap text-ink/90 md:text-[clamp(3rem,6.2vw,5.5rem)]">
+                {d.en}
+              </p>
+              <h3 className="mt-6 font-serif leading-[1.5]">
+                <span className="block text-sm tracking-[0.2em] text-bronze">{d.name}</span>
+                <span className="mt-2 block text-[1.5rem] md:text-[1.75rem]">{d.lead}</span>
               </h3>
               <p className="mt-5 max-w-md leading-[1.9] text-ink-2">{d.body}</p>
             </div>
@@ -205,13 +207,18 @@ export function Proof({ no, showDeals }: { no: number; showDeals: boolean }) {
       no={no}
       en={chapterMeta.proof.en}
       title={chapterMeta.proof.title}
-      lead="1995년 자산관리 상담에서 시작해 중개, 분양대행, 시행까지 부동산의 전 과정을 직접 다뤄 왔습니다."
+      lead={
+        <>
+          1995년 자산관리 상담에서 시작해
+          <br className="hidden sm:block" /> 중개, 분양대행, 시행까지 부동산의 전 과정을 직접 다뤄 왔습니다.
+        </>
+      }
       tone="ivory"
     >
       <dl className="grid grid-cols-2 border-t border-ink lg:grid-cols-4">
         {stats.map((s, i) => (
           <div key={s.label} data-reveal style={delay(i)} className={`border-b border-line py-8 lg:border-b-0 ${i % 2 ? "pl-5 lg:pl-8" : "pr-5 lg:pr-8"} ${i > 0 ? "lg:border-l lg:pl-8" : ""}`}>
-            <dd className="font-display leading-none font-light tabular-nums">
+            <dd className="font-display leading-none font-light whitespace-nowrap tabular-nums">
               <span className="text-[3.25rem] md:text-[4.5rem]">{s.value}</span>
               <span className="ml-1 font-sans text-base">{s.unit}</span>
             </dd>
@@ -231,12 +238,12 @@ export function Proof({ no, showDeals }: { no: number; showDeals: boolean }) {
                 <h3 className="mt-1 font-serif text-xl md:text-2xl">{d.property}</h3>
                 <p className="mt-2 text-sm text-ink-2">
                   {d.area} · {d.date}
-                  {d.note && <> · {d.note}</>}
                 </p>
+                {d.note && <p className="mt-1 text-sm text-ink-2">{d.note}</p>}
                 {SHOW_CLIENT_NAMES && clientNameNotes[i] && <p className="mt-1 text-sm text-ink-2">{clientNameNotes[i]}</p>}
                 <p className="mt-2 text-xs text-muted">출처 {d.source}</p>
               </div>
-              <p className="font-display text-[3rem] leading-none font-light tabular-nums md:text-right md:text-[3.75rem]">
+              <p className="font-display text-[3rem] leading-none font-light whitespace-nowrap tabular-nums md:text-right md:text-[3.75rem]">
                 {d.price.replace(/억 원$/, "")}
                 <span className="ml-1 font-sans text-base">억 원</span>
               </p>
@@ -284,7 +291,7 @@ export function Seminar({ no }: { no: number }) {
     ["일시", seminar.dateLabel],
     ["장소", seminar.venueName],
     ["정원", seminar.capacityLabel],
-    ["참가비", seminar.fee],
+    ["참가비", `${seminar.fee} · 계약 시 제외`],
     ["신청 마감", seminar.deadlineLabel],
     ["문의", company.phone],
   ];
@@ -312,6 +319,46 @@ export function Seminar({ no }: { no: number }) {
         ))}
       </ol>
       {!seminar.confirmed && <p className="mt-5 text-xs text-muted">시간표는 가안이며 일정 확정 후 바뀔 수 있습니다.</p>}
+
+      <div id="fee" className="mt-20 scroll-mt-20 md:mt-28">
+        <div data-reveal className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <h3 className="font-serif text-[1.5rem] leading-[1.5] md:text-[1.875rem]">{premium.title}</h3>
+          <p className="font-display leading-none font-light whitespace-nowrap tabular-nums">
+            <span className="text-[3.5rem] md:text-[4.5rem]">30</span>
+            <span className="ml-1 font-sans text-lg">만 원</span>
+            <span className="ml-3 font-sans text-sm text-muted">1인</span>
+          </p>
+        </div>
+        <ol className="mt-8 grid border-t border-ink md:grid-cols-3">
+          {premium.points.map((pt, i) => (
+            <li
+              key={pt.h}
+              data-reveal
+              style={delay(i)}
+              className="border-b border-line py-7 md:border-b-0 md:border-l md:px-7 md:first:border-l-0 md:first:pl-0"
+            >
+              <p className="font-display text-xl text-bronze tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+              <h4 className="mt-3 text-[1.0625rem] font-semibold">{pt.h}</h4>
+              <p className="mt-2 leading-[1.85] text-ink-2">{pt.p}</p>
+            </li>
+          ))}
+        </ol>
+        <aside data-reveal className="mt-10 rounded-sm bg-ivory p-7 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
+          <div>
+            <p className="eyebrow text-xs text-bronze">Public Seminar</p>
+            <h4 className="mt-3 font-serif text-xl md:text-[1.375rem]">{premium.publicSeminar.title}</h4>
+            <p className="mt-3 max-w-[40rem] leading-[1.85] text-ink-2">{premium.publicSeminar.body}</p>
+          </div>
+          <a
+            href="#register"
+            data-cta="public-seminar"
+            className="mt-6 inline-flex flex-none items-center gap-2 rounded-sm border border-ink/25 px-5 py-3 text-sm font-medium transition-colors hover:border-ink md:mt-0"
+          >
+            공개 세미나 안내 받기
+            <Icon name="arrow-right" />
+          </a>
+        </aside>
+      </div>
 
       <div id="info" className="mt-20 grid gap-10 md:mt-28 md:grid-cols-[1fr_1.1fr] md:gap-16">
         <div data-reveal>
