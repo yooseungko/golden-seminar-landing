@@ -14,11 +14,10 @@ npm run dev                  # http://localhost:3000
 
 | 경로 | 설명 |
 | --- | --- |
-| `/` | `src/middleware.ts` 가 방문자를 A/B 로 나눠 `/a` 또는 `/b` 로 rewrite (URL 은 `/` 유지, 쿠키 `ab_variant` 30일) |
+| `/` | `src/middleware.ts` 가 기본 랜딩 B안(`/b`)으로 rewrite (URL 은 `/` 유지). A/B 나누기는 멈췄고 A안은 `?v=a` |
 | `/?v=a`, `/?v=b` | 특정 안 강제 노출 (QA, 광고 소재별 고정 링크) |
 | `/a`, `/b` | 미리보기용 직접 경로 (canonical = `/`, robots.txt 에서 차단) |
 
-- B안 비율: 환경변수 `AB_SPLIT_B` (기본 0.5)
 - 안별 카피·장(章) 순서·장 사이 전면 이미지: `src/content/variants.ts`
   - A = 실적 이야기로 시작(290억 계약 테이블 → 30년 → 세 권역 → 실적 → 시행 → 세미나 → 신청)
   - B = 투자자의 질문으로 시작, 첫 화면 신청 폼(세 가지 질문 → 세미나 → 30년 → 세 권역 → 실적 → 시행 → 신청)
