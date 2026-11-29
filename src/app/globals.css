@@ -46,3 +46,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+html {
+  scrollbar-color: var(--color-line) transparent;
+  caret-color: var(--color-bronze);
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* 단 하나의 연출: A안 히어로 이미지가 아래에서 위로 드러난다 (이미 보이는 상태에서 시작) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal {
+    animation: hero-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes hero-reveal {
+    from { clip-path: inset(18% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+}
