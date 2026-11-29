@@ -3,8 +3,9 @@
 import { useEffect, useId, useState } from "react";
 import { trackEvent } from "@/lib/track";
 import type { Variant } from "@/content/variants";
+import { PRIVACY_CONSENT_SUMMARY, PUBLIC_SEMINAR_INTEREST } from "@/content/consent";
 
-const INTERESTS = ["서울 핵심지 주거 매입", "시행·개발 초기 투자", "재개발 투자", "자산·자금 컨설팅", "일반 지역 공개 세미나 안내"];
+const INTERESTS = ["서울 핵심지 주거 매입", "시행·개발 초기 투자", "재개발 투자", "자산·자금 컨설팅", PUBLIC_SEMINAR_INTEREST];
 const BUDGETS = ["선택 안 함", "10억 원 미만", "10억~30억 원", "30억~50억 원", "50억 원 이상"];
 
 type Status = "idle" | "submitting" | "done" | "error";
@@ -101,8 +102,6 @@ export function RegisterForm({
         <p className="font-serif text-2xl font-bold">신청이 접수되었습니다</p>
         <p className={`mt-3 leading-relaxed ${hint}`}>
           일정·장소가 확정되는 대로 입력하신 연락처로 안내드리겠습니다.
-          <br />
-          문의: 010-8883-8098
         </p>
       </div>
     );
@@ -214,7 +213,7 @@ export function RegisterForm({
               자세히
             </a>
             <span className={`mt-1 block text-xs leading-relaxed ${hint}`}>
-              수집 항목: 성함, 휴대전화, 이메일(선택), 관심 분야 · 목적: 세미나 신청 접수 및 안내 · 보유 기간: 세미나 종료 후 6개월
+              {PRIVACY_CONSENT_SUMMARY}
             </span>
           </span>
         </label>

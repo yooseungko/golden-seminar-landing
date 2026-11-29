@@ -37,9 +37,14 @@ npm run dev                  # http://localhost:3000
 - 세미나 일시·장소·정원: `src/content/site.ts` 의 `seminar` 블록. 확정 후 `confirmed: true` 로 바꾸면 TBD 표시가 사라지고 Event 구조화 데이터(JSON-LD)가 출력됨
 - 유명인 고객 실명: `SHOW_CLIENT_NAMES` (기본 `false`). 당사자 동의·법률 검토 후에만 켤 것
 
-## 신청 접수
+## 신청 접수 · 관리자
 
-`POST /api/register` → 서버 검증 → `REGISTRATION_WEBHOOK_URL` 로 JSON 전달 (Google Apps Script → 구글 시트, Slack, Make 등). 웹훅이 없으면 서버 로그에만 기록.
+`POST /api/register` → 서버 검증 → Supabase `seminar_registrations` 저장 (+ `REGISTRATION_WEBHOOK_URL` 이 있으면 알림 전달, 실패해도 접수는 성공).
+
+- 스키마: `supabase/migrations/0001_seminar_registrations.sql`. RLS 를 켜고 정책을 두지 않으며 anon·authenticated 권한을 뺐다 → 브라우저(공개 키)로는 읽기·쓰기 불가, 서버가 `SUPABASE_SECRET_KEY` 로만 다룬다
+- 저장 항목: 폼 값, 공개 세미나 안내 희망(`public_seminar_opt_in`, 관심 분야에서 파생), 필수 동의 시각·문구 버전(`src/content/consent.ts`), 마케팅 동의, A/B 안, 신청 위치, UTM, 참조 페이지
+- 관리자 `/admin`: `ADMIN_PASSWORD` 로그인(세션 12시간, HMAC 서명 쿠키 `ADMIN_SESSION_SECRET`, 15분에 5번 틀리면 잠금) → 목록·검색·안/기간/동의 필터·CSV(엑셀용 BOM)·한 건 파기. noindex(메타·`X-Robots-Tag`·robots.txt)
+- 개인정보: 세미나 종료 후 6개월 내 파기(마케팅 동의자는 철회 시까지). 동의 문구를 바꾸면 `PRIVACY_CONSENT_VERSION` 을 올린다
 
 ## SEO
 
