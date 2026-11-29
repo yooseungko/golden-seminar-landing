@@ -123,7 +123,7 @@ export function Origin({ no }: { no: number }) {
     <Chapter id="origin" no={no} en={chapterMeta.origin.en} title={chapterMeta.origin.title} tone="ivory">
       <div className="grid gap-12 md:grid-cols-[1fr_1.3fr] md:gap-20">
         <div data-reveal>
-          {/* 대표 프로필 사진: 실제 사진을 public/images/speaker.webp 로 넣는다 (생성 이미지 금지) */}
+          {/* 대표 프로필 사진: 실제 사진 public/images/speaker.webp (생성 이미지 금지) */}
           <Photo name="speaker" alt={`${company.ceo.name} ${company.ceo.title}`} ratio="4/5" sizes="(min-width: 768px) 40vw, 100vw" />
           <p className="mt-4 text-sm text-ink-2">
             <span className="font-serif text-lg text-ink">{company.ceo.name}</span> · {company.legalName} {company.ceo.title}
