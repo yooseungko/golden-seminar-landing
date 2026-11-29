@@ -319,30 +319,8 @@ export function Seminar({ no }: { no: number }) {
       </ol>
       {!seminar.confirmed && <p className="mt-5 text-xs text-muted">시간표는 가안이며 일정 확정 후 바뀔 수 있습니다.</p>}
 
-      <div id="fee" className="mt-20 scroll-mt-20 md:mt-28">
-        <div data-reveal className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <h3 className="font-serif text-[1.5rem] leading-[1.5] md:text-[1.875rem]">{premium.title}</h3>
-          <p className="font-display leading-none font-light whitespace-nowrap tabular-nums">
-            <span className="text-[3.5rem] md:text-[4.5rem]">30</span>
-            <span className="ml-1 font-sans text-lg">만 원</span>
-            <span className="ml-3 font-sans text-sm text-muted">1인</span>
-          </p>
-        </div>
-        <ol className="mt-8 grid border-t border-ink md:grid-cols-3">
-          {premium.points.map((pt, i) => (
-            <li
-              key={pt.h}
-              data-reveal
-              style={delay(i)}
-              className="border-b border-line py-7 md:border-b-0 md:border-l md:px-7 md:first:border-l-0 md:first:pl-0"
-            >
-              <p className="font-display text-xl text-bronze tabular-nums">{String(i + 1).padStart(2, "0")}</p>
-              <h4 className="mt-3 text-[1.0625rem] font-semibold">{pt.h}</h4>
-              <p className="mt-2 leading-[1.85] text-ink-2">{pt.p}</p>
-            </li>
-          ))}
-        </ol>
-        <aside data-reveal className="mt-10 rounded-sm bg-ivory p-7 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
+      <div className="mt-20 md:mt-28">
+        <aside data-reveal className="rounded-sm bg-ivory p-7 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
           <div>
             <p className="eyebrow text-xs text-bronze">Public Seminar</p>
             <h4 className="mt-3 font-serif text-xl md:text-[1.375rem]">{premium.publicSeminar.title}</h4>

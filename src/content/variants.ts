@@ -8,7 +8,7 @@ export type ChapterKey =
   | "districts" // 세 권역
   | "proof" // 숫자와 실적
   | "beyond" // 중개를 넘어 시행으로
-  | "seminar" // 세미나 세 시간 + 안내
+  | "seminar" // 세미나 프로그램 + 안내
   | "register"; // 신청 + 자주 묻는 질문
 
 export interface VariantConfig {
@@ -64,8 +64,8 @@ export const variants: Record<Variant, VariantConfig> = {
       "투자자가 지금 품고 있는 질문으로 시작하고 신청 폼을 첫 화면에 두면, 자기 이야기로 읽혀 신청 전환율이 높아진다.",
     hero: {
       eyebrow: "Seoul · Seongsu · Gangnam · Yongsan",
-      display: ["Clarity,", "in Three Hours"],
-      headline: ["정보는 많고 확신은 적을 때,", "기준이 되는 세 시간"],
+      display: ["Clarity,", "in One Seminar"],
+      headline: ["정보는 많고 확신은 적을 때,", "기준이 되는 세미나"],
       sub: "어디에, 어떤 구조로, 어떤 위험을 감수하고 투자할지. 30년간 서울 핵심 입지를 중개해 온 현장 전문가가 실제 물건지로 답합니다.",
       primaryCta: "좌석 확보하기",
       secondaryCta: "세 가지 질문 보기",
@@ -87,7 +87,7 @@ export const chapterMeta: Record<ChapterKey, { en: string; title: string; nav: s
   districts: { en: "Three Districts", title: "세 지역, 서로 다른 가치", nav: "세 권역" },
   proof: { en: "Track Record", title: "숫자로 남은 현장", nav: "실적" },
   beyond: { en: "Beyond Brokerage", title: "중개를 넘어, 시행의 자리로", nav: "시행" },
-  seminar: { en: "The Seminar", title: "세 시간 동안 다루는 것", nav: "세미나" },
+  seminar: { en: "The Seminar", title: "세미나에서 다루는 것", nav: "세미나" },
   register: { en: "Reserve", title: "", nav: "신청" },
 };
 
