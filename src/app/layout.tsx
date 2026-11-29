@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  formatDetection: { telephone: true, email: false, address: false },
+  formatDetection: { telephone: false, email: false, address: false },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     other: process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION

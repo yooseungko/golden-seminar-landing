@@ -17,11 +17,7 @@ export function Footer() {
           <div>
             <p className="font-serif text-lg font-bold text-ivory">{company.legalName}</p>
             <p className="mt-2">
-              총괄대표 {company.ceo.name} · 문의{" "}
-              <a href={company.phoneHref} className="underline underline-offset-2">
-                {company.phone}
-              </a>{" "}
-              ·{" "}
+              총괄대표 {company.ceo.name} ·{" "}
               <a href={company.website} rel="noopener" className="underline underline-offset-2">
                 hgoldrealestate.com
               </a>

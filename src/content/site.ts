@@ -12,8 +12,6 @@ export const company = {
   name: "황금부동산중개법인",
   legalName: "㈜황금부동산중개법인",
   nameEn: "Golden Real Estate",
-  phone: "010-8883-8098",
-  phoneHref: "tel:01088838098",
   website: "https://www.hgoldrealestate.com",
   regions: ["성수", "강남", "용산"],
   ceo: {
