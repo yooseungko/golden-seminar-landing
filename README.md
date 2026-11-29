@@ -19,7 +19,16 @@ npm run dev                  # http://localhost:3000
 | `/a`, `/b` | 미리보기용 직접 경로 (canonical = `/`, robots.txt 에서 차단) |
 
 - B안 비율: 환경변수 `AB_SPLIT_B` (기본 0.5)
-- 안별 카피·섹션 순서: `src/content/variants.ts`
+- 안별 카피·장(章) 순서·장 사이 전면 이미지: `src/content/variants.ts`
+  - A = 실적 이야기로 시작(290억 계약 테이블 → 30년 → 세 권역 → 실적 → 시행 → 세미나 → 신청)
+  - B = 투자자의 질문으로 시작, 첫 화면 신청 폼(세 가지 질문 → 세미나 → 30년 → 세 권역 → 실적 → 시행 → 신청)
+
+## 디자인 체계
+
+- 서체: 영문 디스플레이 Cormorant Garamond(300·400·500, 이탤릭), 한글 제목 Noto Serif KR(300·400·500), 본문 Pretendard Variable(npm `pretendard`, 유니코드 범위별 분할로 자체 호스팅)
+- 장 머리: `Chapter 0N` → 큰 영문 키워드 → 한글 제목 → 리드 (`src/components/Section.tsx` 의 `Chapter`)
+- 첫 화면: 전면 사진 + 영문 두 줄 + 한글 두 줄, 바로 아래 숫자 띠 6칸
+- 움직임: `[data-reveal]` 요소가 화면에 들어오면 떠오른다(`RevealObserver`). JS 없음·동작 줄이기 설정이면 그대로 보인다
 - 측정 이벤트 (Vercel Analytics + GA4/GTM/Meta Pixel 이 있으면 함께): `landing_view`, `cta_click`, `register_form_start`, `seminar_register` — 모두 `variant` 속성 포함
 - 신청 데이터에도 `variant`, `placement`, UTM 이 함께 저장됨
 

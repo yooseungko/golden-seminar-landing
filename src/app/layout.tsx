@@ -1,21 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import { Cormorant_Garamond, Noto_Serif_KR } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL, company, seminar } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-const notoSans = Noto_Sans_KR({
-  variable: "--font-noto-sans",
-  weight: ["400", "500", "700"],
+/** 영문 디스플레이(장 제목·숫자) */
+const display = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
 
+/** 한글 제목 명조. 본문은 Pretendard(자체 호스팅, 유니코드 범위별 분할) */
 const notoSerif = Noto_Serif_KR({
   variable: "--font-noto-serif",
-  weight: ["500", "700"],
+  weight: ["300", "400", "500"],
   subsets: ["latin"],
   display: "swap",
   preload: false,
@@ -69,14 +73,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1b2c",
+  themeColor: "#16191e",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${notoSans.variable} ${notoSerif.variable}`}>
+    <html lang="ko" className={`${display.variable} ${notoSerif.variable}`} suppressHydrationWarning>
+      <head>
+        {/* JS 가 있을 때만 스크롤 등장 연출을 켠다(없으면 내용이 그대로 보인다) */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="antialiased">
         <JsonLd />
         {children}

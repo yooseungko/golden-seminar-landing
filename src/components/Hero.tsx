@@ -4,102 +4,123 @@ import { RegisterForm } from "./RegisterForm";
 import { Photo } from "./Photo";
 import { Icon } from "./Icon";
 
+/** 첫 화면: 전면 사진 위에 영문 한 줄 + 한글 한 줄. 바로 아래 숫자 띠. */
 export function Hero({ config }: { config: VariantConfig }) {
   const { hero } = config;
-  const dark = hero.theme === "dark";
-  const facts = [
-    ["일시", seminar.dateLabel],
-    ["장소", seminar.venueName],
-    ["정원", seminar.capacityLabel],
-  ];
+  const firstChapter = config.chapters[0];
 
-  const headline = (
-    <h1 className="font-serif text-[2.375rem] leading-[1.18] font-bold tracking-[-0.03em] text-balance sm:text-[3.25rem] md:text-[4rem]">
-      {hero.headline.map((line) => (
-        <span key={line} className="block">
-          {line}
-        </span>
-      ))}
-    </h1>
-  );
-
-  const factList = (
-    <dl className={`grid max-w-2xl grid-cols-1 gap-y-3 border-t pt-6 text-sm sm:grid-cols-3 ${dark ? "border-ivory/30" : "border-ink"}`}>
-      {facts.map(([k, v]) => (
-        <div key={k}>
-          <dt className={dark ? "text-ivory/60" : "text-muted"}>{k}</dt>
-          <dd className="mt-1 font-medium">{v}</dd>
+  return (
+    <>
+      <section id="top" className="relative isolate flex min-h-[88svh] flex-col overflow-hidden bg-navy px-4 text-ivory sm:px-6 md:min-h-[94svh]">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Photo name={hero.image} alt="" ratio="auto" priority tone="dark" sizes="100vw" className="hero-zoom h-full w-full" />
         </div>
-      ))}
-    </dl>
-  );
+        <div
+          aria-hidden
+          className={`absolute inset-0 -z-10 ${
+            hero.inlineForm
+              ? "bg-gradient-to-r from-navy via-navy/85 to-navy/45"
+              : "bg-gradient-to-t from-navy/95 via-navy/45 to-navy/25"
+          }`}
+        />
 
-  if (!dark) {
-    // A안: 밝은 화면, 오른쪽 실적 원장, 아래 넓은 이미지 띠
-    return (
-      <section id="top" className="bg-ivory px-4 text-ink sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-14 pt-20 pb-14 md:pt-28 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <div>
-            {headline}
-            <p className="mt-8 max-w-[38rem] text-lg leading-[1.75] text-ink-2">{hero.sub}</p>
-            <div className="mt-10">{factList}</div>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#register" data-cta="hero" className="inline-flex items-center gap-2 rounded-sm bg-navy px-7 py-4 font-bold text-ivory transition-colors hover:bg-navy-2">
-                {hero.primaryCta}
-                <Icon name="arrow-right" />
-              </a>
-              <a href="#program" className="rounded-sm border border-ink/25 px-7 py-4 font-medium transition-colors hover:border-ink">
+        <div
+          className={`mx-auto grid w-full max-w-6xl flex-1 gap-12 pt-28 pb-16 md:pt-32 md:pb-20 ${
+            hero.inlineForm ? "items-center lg:grid-cols-[1.2fr_1fr]" : "items-end"
+          }`}
+        >
+          <div className="max-w-3xl">
+            <p className="eyebrow text-[0.75rem] text-ivory/75 md:text-[0.8125rem]">{hero.eyebrow}</p>
+            <p aria-hidden className="mt-6 font-display text-[3.25rem] leading-[0.98] font-light tracking-[0.01em] sm:text-[4.75rem] md:text-[6rem]">
+              {hero.display.map((l, i) => (
+                <span key={l} className={`block ${i === 1 ? "italic" : ""}`}>
+                  {l}
+                </span>
+              ))}
+            </p>
+            <h1 className="mt-8 font-serif text-[1.5rem] leading-[1.5] font-normal tracking-[-0.02em] text-balance md:text-[2rem]">
+              {hero.headline.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </h1>
+            <p className="mt-6 max-w-[36rem] text-base leading-[1.85] text-ivory/78 md:text-[1.0625rem]">{hero.sub}</p>
+
+            {!hero.inlineForm && (
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a
+                  href="#register"
+                  data-cta="hero"
+                  className="inline-flex items-center gap-2 rounded-sm bg-ivory px-7 py-4 font-semibold text-navy transition-colors hover:bg-white"
+                >
+                  {hero.primaryCta}
+                  <Icon name="arrow-right" />
+                </a>
+                <a href={`#${firstChapter}`} className="rounded-sm border border-ivory/40 px-7 py-4 font-medium transition-colors hover:border-ivory">
+                  {hero.secondaryCta}
+                </a>
+              </div>
+            )}
+            {hero.inlineForm && (
+              <a href={`#${firstChapter}`} className="mt-8 inline-flex items-center gap-2 text-sm text-ivory/75 underline decoration-ivory/30 underline-offset-4 hover:text-ivory">
                 {hero.secondaryCta}
+                <Icon name="arrow-down" />
               </a>
-            </div>
+            )}
           </div>
 
-          <aside className="hidden border-t border-ink lg:block" aria-label="2025년 주요 실적">
-            {[
-              ...stats.slice(1, 3).map((s) => ({ label: s.label, value: s.value, unit: s.unit, pre: "약" })),
-              { label: `최고 중개가 · ${deals[0].property}`, value: deals[0].price.replace(" 원", ""), unit: "원", pre: "" },
-            ].map((r) => (
-              <div key={r.label} className="border-b border-line py-5">
-                <p className="text-sm text-ink-2">{r.label}</p>
-                <p className="mt-1 text-right font-serif tabular-nums">
-                  {r.pre && <span className="mr-1.5 text-base text-muted">{r.pre}</span>}
-                  <span className="text-4xl font-bold tracking-[-0.02em]">{r.value}</span>
-                  <span className="ml-1 text-lg font-medium">{r.unit}</span>
-                </p>
-              </div>
-            ))}
-            <p className="mt-4 text-xs text-muted">2025년 · 회사 제공 자료 및 언론 보도 기준</p>
-          </aside>
+          {hero.inlineForm && (
+            <div id="hero-form">
+              <p className="mb-3 text-sm font-medium text-ivory/80">
+                {hero.primaryCta} · {seminar.capacityLabel}
+              </p>
+              <RegisterForm variant={config.id} placement="hero" dark compact />
+            </div>
+          )}
         </div>
-        <div className="mx-auto max-w-6xl pb-4">
-          <Photo name="hero-a" alt="해 질 녘 한강과 서울 도심을 표현한 이미지" ratio="21/8" priority sizes="(min-width: 1152px) 1152px, 100vw" className="hero-reveal" />
-        </div>
-      </section>
-    );
-  }
 
-  // B안: 어두운 화면, 오른쪽 간단 신청 폼, 배경에 옅은 이미지
+        {!hero.inlineForm && (
+          <div aria-hidden className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex">
+            <span className="eyebrow text-[0.625rem] text-ivory/60">Scroll</span>
+            <span className="scroll-cue block h-10 w-px bg-ivory/60" />
+          </div>
+        )}
+      </section>
+      <FactsBar />
+    </>
+  );
+}
+
+/** 숫자 띠: 이야기 전에 핵심 사실을 한 줄로 */
+function FactsBar() {
+  const items: { v: string; u: string; l: string }[] = [
+    { v: stats[0].value, u: stats[0].unit, l: "서울 부동산 현장" },
+    { v: stats[1].value, u: stats[1].unit, l: "2025 주거 중개 거래액(약)" },
+    { v: stats[2].value, u: stats[2].unit, l: "2025 시행·투자 거래액(약)" },
+    { v: deals[0].price.replace(/억 원$/, ""), u: "억 원", l: "2025 최고 중개가" },
+    { v: stats[3].value, u: stats[3].unit, l: "핵심 거점" },
+    { v: "3", u: "시간", l: seminar.fee.split(" ")[0] + " · 사전 신청제" },
+  ];
   return (
-    <section id="top" className="relative overflow-hidden bg-navy px-4 text-ivory sm:px-6">
-      <div aria-hidden className="absolute inset-0 opacity-30">
-        <Photo name="hero-b" alt="" ratio="auto" priority tone="dark" className="h-full w-full" />
-      </div>
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/60" />
-      <div className="relative mx-auto grid max-w-6xl gap-12 py-20 md:py-28 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-        <div>
-          {headline}
-          <p className="mt-8 max-w-[36rem] text-lg leading-[1.75] text-ivory/78">{hero.sub}</p>
-          <div className="mt-10">{factList}</div>
-          <a href="#insight" className="mt-8 inline-flex items-center gap-2 text-sm text-ivory/75 underline decoration-ivory/30 underline-offset-4 hover:text-ivory">
-            {hero.secondaryCta}
-            <Icon name="arrow-down" />
-          </a>
-        </div>
-        <div id="hero-form">
-          <p className="mb-3 text-sm font-medium text-ivory/80">{hero.primaryCta} · 1분 신청</p>
-          <RegisterForm variant={config.id} placement="hero" dark compact />
-        </div>
-      </div>
+    <section aria-label="핵심 사실" className="border-b border-line bg-paper px-4 sm:px-6">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+        {items.map((it, i) => (
+          <div
+            key={it.l}
+            className={`border-line py-7 text-center md:py-9 ${i % 2 === 1 ? "border-l" : ""} sm:border-l sm:[&:nth-child(3n+1)]:border-l-0 lg:[&:nth-child(3n+1)]:border-l lg:first:border-l-0 ${
+              i >= 2 ? "border-t sm:border-t-0" : ""
+            } ${i >= 3 ? "sm:border-t lg:border-t-0" : ""}`}
+          >
+            <dd className="font-display text-[2.25rem] leading-none font-normal tabular-nums md:text-[2.5rem]">
+              {it.v}
+              <span className="ml-1 font-sans text-sm font-medium">{it.u}</span>
+            </dd>
+            <dt className="mt-3 text-xs text-muted md:text-[0.8125rem]">{it.l}</dt>
+          </div>
+        ))}
+      </dl>
+      <p className="mx-auto max-w-6xl pb-4 text-center text-[11px] text-muted">회사 제공 자료 및 언론 보도 기준 · 외부 검증을 거친 수치가 아닙니다</p>
     </section>
   );
 }

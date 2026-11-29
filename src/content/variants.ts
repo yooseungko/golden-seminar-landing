@@ -1,16 +1,15 @@
 export type Variant = "a" | "b";
 
-export type SectionKey =
-  | "stats"
-  | "insight"
-  | "program"
-  | "speaker"
-  | "deals"
-  | "districts"
-  | "development"
-  | "info"
-  | "faq"
-  | "register";
+/** 이야기의 장(章). 순서대로 01, 02 … 번호가 붙고 머리 목차에도 쓰인다 */
+export type ChapterKey =
+  | "deal" // 후킹: 290억 계약 테이블
+  | "question" // 후킹: 투자자의 세 가지 질문
+  | "origin" // 1995년부터 30년
+  | "districts" // 세 권역
+  | "proof" // 숫자와 실적
+  | "beyond" // 중개를 넘어 시행으로
+  | "seminar" // 세미나 세 시간 + 안내
+  | "register"; // 신청 + 자주 묻는 질문
 
 export interface VariantConfig {
   id: Variant;
@@ -18,15 +17,21 @@ export interface VariantConfig {
   name: string;
   hypothesis: string;
   hero: {
-    theme: "light" | "dark";
-    headline: string[]; // 줄바꿈 단위
+    /** 영문 머리말 */
+    eyebrow: string;
+    /** 영문 디스플레이 한 줄 (줄바꿈 단위) */
+    display: string[];
+    headline: string[]; // 한글, 줄바꿈 단위
     sub: string;
     primaryCta: string;
     secondaryCta: string;
     /** true 면 히어로 우측에 신청 폼을 바로 노출 */
     inlineForm: boolean;
+    image: "hero-a" | "hero-b";
   };
-  sections: SectionKey[];
+  /** 장 사이에 넣는 전면 이미지 한 줄 (어느 장 뒤에 둘지) */
+  interlude: { after: ChapterKey; image: "hero-a" | "hero-b"; line: string };
+  chapters: ChapterKey[];
   registerTitle: string;
   registerSub: string;
 }
@@ -34,38 +39,56 @@ export interface VariantConfig {
 export const variants: Record<Variant, VariantConfig> = {
   a: {
     id: "a",
-    name: "A · 실적·신뢰 중심",
+    name: "A · 실적 이야기로 시작",
     hypothesis:
-      "검증 가능한 실적과 30년 경력을 먼저 보여주면 신뢰가 형성되어 신청 전환율이 높아진다.",
+      "실제 계약 장면(2025년 290억 원 거래)으로 시작해 30년의 이야기로 이어 가면, 신뢰와 궁금증이 함께 생겨 신청 전환율이 높아진다.",
     hero: {
-      theme: "light",
-      headline: ["30년 현장이 고른", "서울의 다음 투자처"],
-      sub: "성수·강남·용산의 실거래 경험과 시행 참여 실적을 바탕으로, 지금 검토할 만한 투자 물건지와 그 위험 요소까지 한 자리에서 설명합니다.",
+      eyebrow: "Private Seminar · 2027",
+      display: ["Thirty Years", "at the Table"],
+      headline: ["가격이 정해지는 자리에", "30년간 앉아 있었습니다"],
+      sub: "성수·강남·용산의 계약 테이블에서 직접 본 것들. 지금 검토할 만한 물건지와 그 위험까지, 한 번의 세미나로 정리해 드립니다.",
       primaryCta: "세미나 참가 신청",
-      secondaryCta: "프로그램 보기",
+      secondaryCta: "이야기 시작하기",
       inlineForm: false,
+      image: "hero-a",
     },
-    sections: ["stats", "deals", "speaker", "program", "districts", "development", "info", "register", "faq"],
-    registerTitle: "참가 신청",
+    interlude: { after: "districts", image: "hero-b", line: "가격은 소문이 아니라, 거래가 만듭니다." },
+    chapters: ["deal", "origin", "districts", "proof", "beyond", "seminar", "register"],
+    registerTitle: "그 테이블의 이야기를 들으러 오세요",
     registerSub: "좌석이 한정되어 사전 신청자에 한해 입장하실 수 있습니다. 확정 안내는 연락처로 드립니다.",
   },
   b: {
     id: "b",
-    name: "B · 인사이트·프로그램 중심",
+    name: "B · 투자자의 질문으로 시작",
     hypothesis:
-      "투자자가 가진 질문(무엇을, 언제, 어떤 위험으로)에 답하는 프로그램을 먼저 보여주고 신청 폼을 첫 화면에 두면 신청 전환율이 높아진다.",
+      "투자자가 지금 품고 있는 질문으로 시작하고 신청 폼을 첫 화면에 두면, 자기 이야기로 읽혀 신청 전환율이 높아진다.",
     hero: {
-      theme: "dark",
+      eyebrow: "Seoul · Seongsu · Gangnam · Yongsan",
+      display: ["Clarity,", "in Three Hours"],
       headline: ["정보는 많고 확신은 적을 때,", "기준이 되는 세 시간"],
       sub: "어디에, 어떤 구조로, 어떤 위험을 감수하고 투자할지. 30년간 서울 핵심 입지를 중개해 온 현장 전문가가 실제 물건지로 답합니다.",
       primaryCta: "좌석 확보하기",
-      secondaryCta: "무엇을 다루나요",
+      secondaryCta: "세 가지 질문 보기",
       inlineForm: true,
+      image: "hero-b",
     },
-    sections: ["insight", "program", "speaker", "stats", "deals", "development", "info", "faq", "register"],
+    interlude: { after: "origin", image: "hero-a", line: "질문의 답은 늘 현장에 있었습니다." },
+    chapters: ["question", "seminar", "origin", "districts", "proof", "beyond", "register"],
     registerTitle: "지금 신청하고 좌석을 확보하세요",
     registerSub: "신청은 1분이면 끝납니다. 일정·장소 확정 안내와 세미나 전날 리마인드 문자를 보내드립니다.",
   },
+};
+
+/** 장 머리: 영문 키워드 · 한글 제목 · 목차 이름 */
+export const chapterMeta: Record<ChapterKey, { en: string; title: string; nav: string }> = {
+  deal: { en: "The Deal", title: "2025년 6월, 성수의 한 계약 테이블", nav: "계약" },
+  question: { en: "Three Questions", title: "투자 전에, 누구나 이 질문 앞에 섭니다", nav: "질문" },
+  origin: { en: "Since 1995", title: "자산관리 상담실에서 시작된 30년", nav: "30년" },
+  districts: { en: "Three Districts", title: "세 지역, 서로 다른 가치", nav: "세 권역" },
+  proof: { en: "Track Record", title: "숫자로 남은 현장", nav: "실적" },
+  beyond: { en: "Beyond Brokerage", title: "중개를 넘어, 시행의 자리로", nav: "시행" },
+  seminar: { en: "The Seminar", title: "세 시간 동안 다루는 것", nav: "세미나" },
+  register: { en: "Reserve", title: "", nav: "신청" },
 };
 
 export const insightQuestions = [
