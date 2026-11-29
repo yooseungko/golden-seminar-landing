@@ -4,7 +4,7 @@ import Image from "next/image";
 
 /**
  * public/images/<name>.webp 가 있으면 next/image 로, 없으면 같은 비율의 빈 면(톤 그라데이션)을 그린다.
- * 이미지는 생성 이미지(실존 인물·단지 아님)만 넣는다.
+ * 장면 이미지는 생성 이미지(실존 인물·단지 아님)만 넣고, 대표 사진(speaker)만 실제 사진을 쓴다.
  */
 export function Photo({
   name,
