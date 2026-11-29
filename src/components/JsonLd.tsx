@@ -8,7 +8,6 @@ export function JsonLd() {
     name: company.legalName,
     alternateName: company.nameEn,
     url: company.website,
-    telephone: "+82-10-8883-8098",
     areaServed: company.regions.map((r) => ({ "@type": "Place", name: `서울 ${r}` })),
     founder: { "@type": "Person", name: company.ceo.name, jobTitle: company.ceo.title },
     address: {

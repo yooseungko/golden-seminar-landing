@@ -293,7 +293,6 @@ export function Seminar({ no }: { no: number }) {
     ["정원", seminar.capacityLabel],
     ["참가비", `${seminar.fee} · 계약 시 제외`],
     ["신청 마감", seminar.deadlineLabel],
-    ["문의", company.phone],
   ];
   const tbd = ["일시", "장소", "정원", "신청 마감"];
   return (
@@ -369,13 +368,7 @@ export function Seminar({ no }: { no: number }) {
             <div key={k} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-line py-5 md:grid-cols-[8rem_1fr]">
               <dt className="text-sm text-muted">{k}</dt>
               <dd className="text-base">
-                {k === "문의" ? (
-                  <a href={company.phoneHref} className="underline decoration-line underline-offset-4 hover:decoration-ink">
-                    {v}
-                  </a>
-                ) : (
-                  v
-                )}
+                {v}
                 {!seminar.confirmed && tbd.includes(k) && <TBD />}
               </dd>
             </div>

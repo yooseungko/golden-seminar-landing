@@ -23,9 +23,6 @@ export function Header({ cta, chapters }: { cta: string; chapters: ChapterKey[] 
           </ol>
         </nav>
         <div className="flex items-center gap-4 text-sm">
-          <a href={company.phoneHref} className="hidden text-ink-2 xl:inline">
-            {company.phone}
-          </a>
           <a href="#register" data-cta="header" className="rounded-sm bg-navy px-4 py-2 font-medium text-ivory transition-colors hover:bg-navy-2">
             {cta}
           </a>

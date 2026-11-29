@@ -18,7 +18,7 @@ export default function Privacy() {
     ["처리 위탁", "Supabase Inc. — 신청 데이터 저장(저장 위치: 대한민국 서울 리전) · Vercel Inc. — 웹사이트 운영(서버 위치: 대한민국 서울 리전). 문자 발송 등 위탁이 늘어나면 이 페이지에 고지합니다."],
     ["동의 거부 권리", "개인정보 수집·이용에 동의하지 않을 수 있으나, 이 경우 세미나 신청이 제한됩니다."],
     ["정보주체 권리", "언제든지 열람·정정·삭제·처리정지를 요구할 수 있습니다."],
-    ["개인정보 보호책임자", `${company.legalName} · 문의 ${company.phone} (책임자 성명 확정 후 기재)`],
+    ["개인정보 보호책임자", `${company.legalName} (책임자 성명·연락처 확정 후 기재)`],
   ];
   return (
     <main className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
