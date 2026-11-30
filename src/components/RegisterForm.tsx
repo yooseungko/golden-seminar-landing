@@ -240,7 +240,7 @@ export function RegisterForm({
       >
         {status === "submitting" ? "접수 중…" : "참가 신청하기"}
       </button>
-      <p className={`text-center text-xs ${hint}`}>참가비 1인 30만 원 · 계약 시 제외 · 투자 권유나 계약 강요는 없습니다.</p>
+      <p className={`text-center text-xs ${hint}`}>12월 7일까지 등록 시 무료 · 이후 1인 30만 원(계약 시 제외) · 투자 권유나 계약 강요는 없습니다.</p>
     </form>
   );
 }

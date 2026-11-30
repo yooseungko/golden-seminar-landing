@@ -16,6 +16,8 @@
   --color-danger: #a23b3b;
 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-cormorant: "Cormorant Garamond";
+  --font-noto-serif: "Noto Serif KR";
   --font-serif: var(--font-noto-serif), "AppleMyungjo", "Batang", serif;
   --font-display: var(--font-cormorant), var(--font-noto-serif), "Times New Roman", serif;
 }

@@ -57,7 +57,7 @@ export const variants: Record<Variant, VariantConfig> = {
     interlude: { after: "districts", image: "hero-b", line: "가격은 소문이 아니라, 거래가 만듭니다." },
     chapters: ["problem", "difference", "deal", "origin", "districts", "proof", "beyond", "seminar", "register"],
     registerTitle: "상급지의 저평가 물건, 먼저 만나 보세요",
-    registerSub: "참가비는 1인 30만 원이며, 세미나 이후 계약하시면 비용에서 제외해 드립니다. 좌석이 한정되어 사전 신청자에 한해 입장하실 수 있습니다.",
+    registerSub: "VIP를 위한 부동산 세미나입니다. 12월 7일까지 좌석을 등록하시면 무료이며, 12월 8일부터는 1인 30만 원(세미나 후 계약 시 제외)입니다. 좌석이 한정되어 사전 신청자에 한해 입장하실 수 있습니다.",
   },
   b: {
     id: "b",
@@ -77,7 +77,7 @@ export const variants: Record<Variant, VariantConfig> = {
     interlude: { after: "origin", image: "hero-a", line: "질문의 답은 늘 현장에 있었습니다." },
     chapters: ["problem", "difference", "question", "seminar", "origin", "districts", "proof", "beyond", "register"],
     registerTitle: "지금 신청하고 좌석을 확보하세요",
-    registerSub: "참가비는 1인 30만 원이며, 세미나 이후 계약하시면 비용에서 제외해 드립니다. 일정·장소 확정 안내는 연락처로 드립니다.",
+    registerSub: "VIP를 위한 부동산 세미나입니다. 12월 7일까지 좌석을 등록하시면 무료이며, 12월 8일부터는 1인 30만 원(세미나 후 계약 시 제외)입니다. 일정·장소 확정 안내는 연락처로 드립니다.",
   },
 };
 
