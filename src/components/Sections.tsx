@@ -4,9 +4,11 @@ import {
   company,
   deals,
   development,
+  difference,
   districts,
   faqs,
   premium,
+  problem,
   program,
   seminar,
   stats,
@@ -26,6 +28,86 @@ const TBD = () => (
 
 /** 각 문단이 차례로 떠오르도록 지연을 준다 */
 const delay = (i: number) => ({ "--reveal-delay": `${i * 120}ms` }) as React.CSSProperties;
+
+/* ───────────── 문제 제기: 넘쳐나는 강의 ───────────── */
+export function Problem({ no }: { no: number }) {
+  const { figure, story, checks, checksTitle } = problem;
+  return (
+    <Chapter id="problem" no={no} en={chapterMeta.problem.en} title={chapterMeta.problem.title} tone="ivory">
+      <div className="grid gap-12 md:grid-cols-[1fr_1.1fr] md:gap-20">
+        <div data-reveal className="border-t border-ink pt-6">
+          <p className="text-sm text-bronze">{figure.caption}</p>
+          <p className="mt-4 font-display leading-none font-light whitespace-nowrap tabular-nums">
+            <span className="text-[4.75rem] md:text-[7.5rem]">{figure.value}</span>
+            <span className="ml-2 font-sans text-2xl font-normal md:text-3xl">{figure.unit}</span>
+          </p>
+        </div>
+        <div className="space-y-6 text-[1.0625rem] leading-[1.95] text-ink-2 md:pt-6 md:text-lg">
+          {story.map((p, i) => (
+            <p key={i} data-reveal style={delay(i)} className={i === story.length - 1 ? "font-serif text-ink" : ""}>
+              {p}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-20 md:mt-28">
+        <p data-reveal className="font-serif text-xl leading-[1.6] md:text-2xl">
+          {checksTitle}
+        </p>
+        <ol className="mt-8 grid border-t border-ink md:grid-cols-3">
+          {checks.map((c, i) => (
+            <li
+              key={c.t}
+              data-reveal
+              style={delay(i)}
+              className="border-b border-line py-8 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0"
+            >
+              <p className="font-display text-[2.25rem] leading-none font-light text-bronze tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-4 font-serif text-[1.25rem] leading-[1.55] text-balance">{c.t}</h3>
+              <p className="mt-3 text-[0.9375rem] leading-[1.8] text-ink-2">{c.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Chapter>
+  );
+}
+
+/* ───────────── 차이: 거래가 본업인 사람이 직접 ───────────── */
+export function Difference({ no }: { no: number }) {
+  const [them, us] = difference.columns;
+  return (
+    <Chapter id="difference" no={no} en={chapterMeta.difference.en} title={chapterMeta.difference.title} lead={difference.lead} tone="navy">
+      <div data-reveal className="border-t border-ivory/40">
+        <div aria-hidden className="hidden grid-cols-[8rem_1fr_1.25fr] gap-10 border-b border-line-dark py-5 md:grid">
+          <span />
+          <span className="text-sm text-ivory/50">{them}</span>
+          <span className="text-sm font-medium text-bronze-soft">{us}</span>
+        </div>
+        <dl>
+          {difference.rows.map((r) => (
+            <div key={r.k} className="grid gap-3 border-b border-line-dark py-6 md:grid-cols-[8rem_1fr_1.25fr] md:items-baseline md:gap-10 md:py-7">
+              <dt className="text-sm tracking-[0.06em] text-bronze-soft">{r.k}</dt>
+              <dd className="text-[0.9375rem] leading-[1.75] text-ivory/50">
+                <span className="mr-2 text-xs text-ivory/40 md:hidden">{them}</span>
+                {r.them}
+              </dd>
+              <dd className="font-serif text-[1.125rem] leading-[1.7] text-ivory md:text-[1.25rem]">
+                <span className="mr-2 font-sans text-xs text-bronze-soft md:hidden">{us}</span>
+                {r.us}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p data-reveal className="mt-16 max-w-3xl font-serif text-xl leading-[1.7] text-ivory md:text-[1.75rem]">
+        {difference.closing}
+      </p>
+      <p className="mt-8 text-xs text-ivory/55">{difference.footnote}</p>
+    </Chapter>
+  );
+}
 
 /* ───────────── 후킹 A: 2025년 290억 원 계약 ───────────── */
 export function DealHook({ no }: { no: number }) {
