@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Noto_Serif_KR } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL, company, seminar } from "@/content/site";
@@ -8,23 +7,20 @@ import { MetaPixel } from "@/components/MetaPixel";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-/** 영문 디스플레이(장 제목·숫자) */
-const display = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-});
-
-/** 한글 제목 명조. 본문은 Pretendard(자체 호스팅, 유니코드 범위별 분할) */
-const notoSerif = Noto_Serif_KR({
-  variable: "--font-noto-serif",
-  weight: ["300", "400", "500"],
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-});
+/**
+ * 영문 디스플레이(Cormorant Garamond)·한글 제목 명조(Noto Serif KR)는 자체 호스팅(@fontsource)한다.
+ * next/font/google 은 빌드 때 Google Fonts 에서 받아 오는데, 2026-11-30 Google 응답 형식이 바뀌어 Vercel 빌드가 실패했다.
+ * 글꼴 변수(--font-cormorant, --font-noto-serif)는 globals.css 에 있다. 본문은 Pretendard.
+ */
+import "@fontsource/cormorant-garamond/300.css";
+import "@fontsource/cormorant-garamond/300-italic.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/noto-serif-kr/300.css";
+import "@fontsource/noto-serif-kr/400.css";
+import "@fontsource/noto-serif-kr/500.css";
 
 const title = `${seminar.title} | ${company.name}`;
 const description =
@@ -81,7 +77,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${display.variable} ${notoSerif.variable}`} suppressHydrationWarning>
+    <html lang="ko" suppressHydrationWarning>
       <head>
         {/* JS 가 있을 때만 스크롤 등장 연출을 켠다(없으면 내용이 그대로 보인다) */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
