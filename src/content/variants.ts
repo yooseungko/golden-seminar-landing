@@ -2,8 +2,6 @@ export type Variant = "a" | "b";
 
 /** 이야기의 장(章). 순서대로 01, 02 … 번호가 붙고 머리 목차에도 쓰인다 */
 export type ChapterKey =
-  | "problem" // 문제 제기: 넘쳐나는 SNS 부동산 강의
-  | "difference" // 차이: 거래가 본업인 현장 대표가 직접
   | "deal" // 후킹: 2025년 290억 원 계약
   | "question" // 후킹: 투자자의 세 가지 질문
   | "origin" // 1995년부터 30년
@@ -55,7 +53,7 @@ export const variants: Record<Variant, VariantConfig> = {
       image: "hero-a",
     },
     interlude: { after: "districts", image: "hero-b", line: "가격은 소문이 아니라, 거래가 만듭니다." },
-    chapters: ["problem", "difference", "deal", "origin", "districts", "proof", "beyond", "seminar", "register"],
+    chapters: ["deal", "origin", "districts", "proof", "beyond", "seminar", "register"],
     registerTitle: "상급지의 저평가 물건, 먼저 만나 보세요",
     registerSub: "VIP를 위한 부동산 세미나입니다. 12월 7일까지 좌석을 등록하시면 무료이며, 12월 8일부터는 1인 30만 원(세미나 후 계약 시 제외)입니다. 좌석이 한정되어 사전 신청자에 한해 입장하실 수 있습니다.",
   },
@@ -70,12 +68,12 @@ export const variants: Record<Variant, VariantConfig> = {
       headline: ["정보는 많고 확신은 적을 때,", "기준이 되는 세미나"],
       sub: "어디에, 어떤 구조로, 어떤 위험을 감수하고 투자할지. 30년간 서울 핵심 입지를 중개해 온 현장 전문가가 실제 물건지로 답합니다.",
       primaryCta: "좌석 확보하기",
-      secondaryCta: "이 세미나가 다른 이유",
+      secondaryCta: "세 가지 질문 보기",
       inlineForm: true,
       image: "hero-b",
     },
     interlude: { after: "origin", image: "hero-a", line: "질문의 답은 늘 현장에 있었습니다." },
-    chapters: ["problem", "difference", "question", "seminar", "origin", "districts", "proof", "beyond", "register"],
+    chapters: ["question", "seminar", "origin", "districts", "proof", "beyond", "register"],
     registerTitle: "지금 신청하고 좌석을 확보하세요",
     registerSub: "VIP를 위한 부동산 세미나입니다. 12월 7일까지 좌석을 등록하시면 무료이며, 12월 8일부터는 1인 30만 원(세미나 후 계약 시 제외)입니다. 일정·장소 확정 안내는 연락처로 드립니다.",
   },
@@ -83,8 +81,6 @@ export const variants: Record<Variant, VariantConfig> = {
 
 /** 장 머리: 영문 키워드 · 한글 제목 · 목차 이름 */
 export const chapterMeta: Record<ChapterKey, { en: string; title: string; nav: string }> = {
-  problem: { en: "Too Many Lectures", title: "부동산 강의는 넘쳐나는데, 믿고 들을 강의는 드뭅니다", nav: "문제" },
-  difference: { en: "From the Field", title: "이번 세미나는, 서울 최상위 거래를 직접 이끄는 사람이 합니다", nav: "차이" },
   deal: { en: "The Deal", title: "2025년 6월, 성수에서 있었던 한 계약", nav: "계약" },
   question: { en: "Three Questions", title: "투자 전에, 누구나 이 질문 앞에 섭니다", nav: "질문" },
   origin: { en: "Since 1995", title: "자산관리 상담실에서 시작된 30년", nav: "30년" },
