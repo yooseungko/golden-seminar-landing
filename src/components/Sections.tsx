@@ -291,7 +291,7 @@ export function Seminar({ no }: { no: number }) {
     ["일시", seminar.dateLabel],
     ["장소", seminar.venueName],
     ["정원", seminar.capacityLabel],
-    ["참가비", `${seminar.fee} · 계약 시 제외`],
+    ["참가비", `${seminar.fee}(계약 시 제외)`],
     ["신청 마감", seminar.deadlineLabel],
   ];
   const tbd = ["일시", "장소", "정원", "신청 마감"];

@@ -28,7 +28,7 @@ const notoSerif = Noto_Serif_KR({
 
 const title = `${seminar.title} | ${company.name}`;
 const description =
-  "30년 경력 황유정 대표와 함께하는 서울 핵심 입지 투자 세미나. 성수·강남·용산 실거래 사례, 시행·개발 투자 구조와 위험, 상급지의 저평가 물건을 소개합니다. 2026년 12월 서울, 사전 신청제(참가비 30만 원, 계약 시 제외).";
+  "VIP를 위한 부동산 세미나. 30년 경력 황유정 대표와 함께하는 서울 핵심 입지 투자 세미나. 성수·강남·용산 실거래 사례, 시행·개발 투자 구조와 위험, 상급지의 저평가 물건을 소개합니다. 2026년 12월 서울, 사전 신청제(12월 7일까지 좌석 등록 시 무료).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
