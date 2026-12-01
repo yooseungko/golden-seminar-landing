@@ -22,9 +22,13 @@ import "@fontsource/noto-serif-kr/300.css";
 import "@fontsource/noto-serif-kr/400.css";
 import "@fontsource/noto-serif-kr/500.css";
 
-const title = `${seminar.title} | ${company.name}`;
+/**
+ * 검색 결과 제목은 모바일에서 한글 30자 안팎에서 잘린다. 사람들이 검색하는 말("VIP 부동산 세미나")을 앞에 둔다.
+ * 설명은 앞 80자(네이버 노출 길이)에 무엇·언제·얼마를 넣는다.
+ */
+const title = `VIP를 위한 부동산 세미나 | ${seminar.title} · ${company.name}`;
 const description =
-  "VIP를 위한 부동산 세미나. 30년 경력 황유정 대표와 함께하는 서울 핵심 입지 투자 세미나. 성수·강남·용산 실거래 사례, 시행·개발 투자 구조와 위험, 상급지의 저평가 물건을 소개합니다. 2026년 12월 서울, 사전 신청제(12월 7일까지 좌석 등록 시 무료).";
+  "VIP를 위한 부동산 세미나. 12월 7일까지 좌석 등록 시 무료. 30년 경력 황유정 대표가 성수·강남·용산 실거래 사례와 상급지 저평가 물건, 시행 투자의 구조와 위험을 설명합니다. 2026년 12월 서울, 사전 신청제.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,6 +36,7 @@ export const metadata: Metadata = {
   description,
   applicationName: company.name,
   keywords: [
+    "VIP 부동산 세미나",
     "부동산 투자 세미나",
     "서울 부동산 세미나",
     "부동산 세미나 2026",
@@ -42,6 +47,8 @@ export const metadata: Metadata = {
     "아크로서울포레스트",
     "시행 투자",
     "부동산 투자 물건",
+    "저평가 아파트",
+    "무료 부동산 세미나",
     company.name,
   ],
   authors: [{ name: company.name, url: company.website }],
