@@ -6,13 +6,15 @@ import { Footer } from "./Footer";
 import { MobileCta } from "./MobileCta";
 import { CtaTracker } from "./CtaTracker";
 import { RevealObserver } from "./RevealObserver";
-import { Beyond, DealHook, Districts, Interlude, Origin, Proof, Questions, Register, Seminar } from "./Sections";
+import { Beyond, DealHook, Difference, Problem, Districts, Interlude, Origin, Proof, Questions, Register, Seminar } from "./Sections";
 
 export function Landing({ variant }: { variant: Variant }) {
   const config = variants[variant];
   const hasDealHook = config.chapters.includes("deal");
 
   const render: Record<ChapterKey, (no: number) => React.ReactNode> = {
+    problem: (no) => <Problem no={no} />,
+    difference: (no) => <Difference no={no} />,
     deal: (no) => <DealHook no={no} />,
     question: (no) => <Questions no={no} />,
     origin: (no) => <Origin no={no} />,
