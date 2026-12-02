@@ -101,7 +101,7 @@ export function RegisterForm({
       >
         <p className="font-serif text-2xl font-bold">신청이 접수되었습니다</p>
         <p className={`mt-3 leading-relaxed ${hint}`}>
-          일정·장소가 확정되는 대로 입력하신 연락처로 안내드리겠습니다.
+          세미나 일자와 시간, 상세 위치는 입력하신 연락처로 문자로 개별 안내드리겠습니다.
         </p>
       </div>
     );
