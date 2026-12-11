@@ -77,20 +77,20 @@ export default async function RsvpPage() {
               <span aria-hidden className="h-px w-8 bg-bronze-soft/60" />
               {rsvpCopy.eyebrow}
             </p>
-            <p aria-hidden className="mt-6 font-display text-[clamp(3.25rem,15vw,5rem)] leading-[0.95] font-light tracking-[0.01em] md:text-[7rem]">
-              {rsvpCopy.display.map((l, i) => (
-                <span key={l} className={`block ${i === 1 ? "italic" : ""}`}>
-                  {l}
-                </span>
-              ))}
-            </p>
-            <h1 className="mt-8 font-serif text-[1.5rem] leading-[1.5] font-normal tracking-[-0.02em] md:text-[2rem]">
-              {rsvpCopy.headline.map((line) => (
-                <span key={line} className="block">
+            <h1 className="mt-7 font-serif text-[clamp(2.375rem,10.5vw,3.25rem)] leading-[1.28] font-medium tracking-[-0.035em] md:text-[4.25rem] md:leading-[1.22]">
+              {rsvpCopy.headline.map((line, i) => (
+                <span key={line} className={`block ${i === 0 ? "text-bronze-soft" : ""}`}>
                   {line}
                 </span>
               ))}
             </h1>
+            <p className="mt-7 font-serif text-[1.1875rem] leading-[1.6] tracking-[-0.02em] text-ivory/92 md:text-[1.5rem]">
+              {rsvpCopy.invite.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
             <p className="mt-6 max-w-[38rem] text-base leading-[1.85] text-ivory/78 md:text-[1.0625rem]">{rsvpCopy.sub}</p>
 
             <dl className="mt-10 grid max-w-3xl grid-cols-1 gap-y-4 border-t border-ivory/20 pt-6 text-sm sm:grid-cols-3 sm:gap-x-8">
@@ -155,7 +155,7 @@ export default async function RsvpPage() {
             <ol className="mt-10 border-t border-ink">
               {program.map((p) => (
                 <li key={p.title} data-reveal className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-line py-6 md:grid-cols-[7rem_1fr] md:gap-8">
-                  <p className="font-display text-[1.375rem] leading-none font-light text-bronze tabular-nums md:text-[1.625rem]">{p.time}</p>
+                  <p className="text-lg leading-none font-semibold text-bronze tabular-nums md:text-xl">{p.time}</p>
                   <div>
                     <h3 className="font-serif text-[1.0625rem] leading-snug md:text-xl">{p.title}</h3>
                     <p className="mt-2 text-sm leading-[1.8] text-ink-2 md:text-base">{p.desc}</p>

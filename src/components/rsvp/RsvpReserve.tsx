@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { trackEvent } from "@/lib/track";
-import { RSVP_CONSENT_SUMMARY, RSVP_LOW_SEATS, rsvpCopy, rsvpSessions, rsvpVenue } from "@/content/rsvp";
+import { RSVP_CONSENT_SUMMARY, RSVP_LOW_SEATS, RSVP_PICK_EVENT, rsvpCopy, rsvpSessions, rsvpVenue } from "@/content/rsvp";
 import type { SessionAvailability } from "@/lib/rsvp-types";
 import { refreshAvailability, useAvailability, type AvailabilityState } from "./useAvailability";
 import { MobileReserveBar } from "./SeatSummary";
@@ -47,6 +47,19 @@ export function RsvpReserve({ initial }: { initial: AvailabilityState }) {
     const io = new IntersectionObserver(([e]) => setReserveInView(e.isIntersecting), { threshold: 0.05 });
     io.observe(el);
     return () => io.disconnect();
+  }, []);
+
+  // 첫 화면의 날짜를 누르면 그 날짜를 고른 채로 예약 칸으로 온다
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (!cfgOf(id)) return;
+      setDone(null);
+      setSelected(id);
+      setError(null);
+    };
+    window.addEventListener(RSVP_PICK_EVENT, onPick);
+    return () => window.removeEventListener(RSVP_PICK_EVENT, onPick);
   }, []);
 
   const sessionOf = (id: string) => avail.sessions.find((s) => s.id === id);
@@ -146,10 +159,9 @@ export function RsvpReserve({ initial }: { initial: AvailabilityState }) {
               <LiveBadge error={avail.error} />
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 md:gap-5">
-              {rsvpSessions.map((cfg, i) => (
+              {rsvpSessions.map((cfg) => (
                 <SessionCard
                   key={cfg.id}
-                  index={i}
                   cfg={cfg}
                   s={sessionOf(cfg.id)}
                   error={avail.error}
@@ -276,14 +288,12 @@ function LiveBadge({ error }: { error: boolean }) {
 function SessionCard({
   cfg,
   s,
-  index,
   error,
   checked,
   onSelect,
 }: {
   cfg: (typeof rsvpSessions)[number];
   s: SessionAvailability | undefined;
-  index: number;
   error: boolean;
   checked: boolean;
   onSelect: () => void;
@@ -295,11 +305,17 @@ function SessionCard({
   const low = known && !soldOut && remaining <= RSVP_LOW_SEATS;
   const unknown = !known && error;
 
+  // 고른 카드는 남색으로 채워 '눌린 버튼'처럼 보이게 한다
+  const sub = checked ? "text-ivory/70" : "text-muted";
   return (
     <label
-      className={`group relative flex cursor-pointer flex-col rounded-sm border bg-paper p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze sm:p-6 ${
-        checked ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink/40"
-      } ${soldOut ? "cursor-not-allowed opacity-55" : ""}`}
+      className={`group relative flex flex-col rounded-md border-2 p-4 text-left transition-all duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze sm:p-6 ${
+        soldOut
+          ? "cursor-not-allowed border-line bg-paper opacity-55"
+          : checked
+            ? "cursor-pointer border-navy bg-navy text-ivory shadow-[0_10px_30px_-12px_rgba(16,27,45,0.55)]"
+            : "cursor-pointer border-line bg-paper hover:-translate-y-0.5 hover:border-navy/60 hover:shadow-[0_10px_24px_-14px_rgba(16,27,45,0.45)]"
+      }`}
     >
       <input
         type="radio"
@@ -312,56 +328,77 @@ function SessionCard({
         aria-describedby={`seats-${cfg.id}`}
       />
       <span className="flex items-center justify-between gap-2">
-        <span className="eyebrow text-[0.625rem] text-bronze sm:text-[0.6875rem]">Session {String(index + 1).padStart(2, "0")}</span>
+        <span className={`text-xs font-semibold sm:text-[13px] ${checked ? "text-bronze-soft" : "text-bronze"}`}>{cfg.round}</span>
         {soldOut ? (
           <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-ivory">마감</span>
         ) : low ? (
           <span className="rounded-full bg-bronze px-2 py-0.5 text-[11px] font-semibold text-ivory">마감 임박</span>
-        ) : (
-          <span
-            aria-hidden
-            className={`flex h-5 w-5 items-center justify-center rounded-full border ${checked ? "border-ink bg-ink" : "border-line"}`}
-          >
-            {checked && <span className="h-1.5 w-1.5 rounded-full bg-ivory" />}
-          </span>
-        )}
+        ) : null}
       </span>
 
-      <span className="mt-4 block font-display text-[2.5rem] leading-none font-light tabular-nums sm:text-[3.5rem]">{cfg.day}</span>
-      <span className="mt-2 block text-[11px] font-medium tracking-[0.2em] text-muted sm:text-xs">
-        {cfg.weekday} · {cfg.time}
+      <span className="mt-3 block text-[1.625rem] leading-tight font-bold tracking-[-0.03em] sm:text-[2.125rem]">{cfg.date}</span>
+      <span className={`mt-1 block text-[0.9375rem] font-medium sm:text-lg ${checked ? "text-ivory/90" : "text-ink-2"}`}>
+        {cfg.weekday} {cfg.time}
       </span>
-      <span className="mt-1 block text-sm text-ink-2">{cfg.label}</span>
 
-      <span id={`seats-${cfg.id}`} className="mt-5 block border-t border-line pt-4">
+      <span id={`seats-${cfg.id}`} className={`mt-4 block border-t pt-3.5 ${checked ? "border-ivory/20" : "border-line"}`}>
         <span className="flex items-baseline justify-between gap-2">
-          <span className="text-xs text-muted">남은 자리</span>
+          <span className={`text-xs ${sub}`}>남은 자리</span>
           <span className="tabular-nums">
             {unknown ? (
-              <span className="text-sm text-muted">확인 중</span>
+              <span className={`text-sm ${sub}`}>확인 중</span>
             ) : (
               <>
-                <span className={`font-display text-[1.75rem] leading-none font-normal ${low ? "text-bronze" : ""}`}>{soldOut ? 0 : remaining}</span>
-                <span className="ml-1 text-xs text-muted">/ {capacity}석</span>
+                <span className={`text-xl font-bold sm:text-2xl ${low ? (checked ? "text-bronze-soft" : "text-bronze") : ""}`}>
+                  {soldOut ? 0 : remaining}석
+                </span>
+                <span className={`ml-1 text-xs ${sub}`}>/ {capacity}석</span>
               </>
             )}
           </span>
         </span>
-        <SeatBar capacity={capacity} remaining={soldOut ? 0 : remaining} muted={unknown} />
+        <SeatBar capacity={capacity} remaining={soldOut ? 0 : remaining} muted={unknown} onDark={checked} />
+      </span>
+
+      {/* 버튼처럼 보이는 선택 표시 */}
+      <span
+        aria-hidden
+        className={`mt-4 flex items-center justify-center gap-2 rounded-sm py-2.5 text-sm font-semibold transition-colors sm:text-[0.9375rem] ${
+          soldOut
+            ? "border border-line text-muted"
+            : checked
+              ? "bg-ivory text-navy"
+              : "border border-navy/70 text-navy group-hover:bg-navy group-hover:text-ivory"
+        }`}
+      >
+        {soldOut ? (
+          "마감되었습니다"
+        ) : checked ? (
+          <>
+            <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3.5 8.5l3 3 6-7" />
+            </svg>
+            선택했습니다
+          </>
+        ) : (
+          "이 날짜 선택"
+        )}
       </span>
     </label>
   );
 }
 
 /** 좌석 막대: 남은 자리는 진하게, 찬 자리는 옅게 */
-function SeatBar({ capacity, remaining, muted }: { capacity: number; remaining: number; muted: boolean }) {
+function SeatBar({ capacity, remaining, muted, onDark = false }: { capacity: number; remaining: number; muted: boolean; onDark?: boolean }) {
   const taken = capacity - remaining;
   return (
     <span aria-hidden className="mt-3 grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${capacity}, minmax(0, 1fr))` }}>
       {Array.from({ length: capacity }, (_, i) => (
         <span
           key={i}
-          className={`h-2.5 rounded-[1px] transition-colors duration-500 ${muted ? "bg-line" : i < taken ? "bg-line" : "bg-bronze"}`}
+          className={`h-2 rounded-[1px] transition-colors duration-500 ${
+            muted || i < taken ? (onDark ? "bg-ivory/20" : "bg-line") : onDark ? "bg-bronze-soft" : "bg-bronze"
+          }`}
         />
       ))}
     </span>

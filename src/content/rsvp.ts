@@ -8,10 +8,12 @@ export type RsvpSessionId = "2026-12-19" | "2026-12-26";
 
 export const rsvpSessions: {
   id: RsvpSessionId;
-  /** 카드 큰 글씨 */
-  day: string;
+  /** 카드 큰 글씨(한글로 적는다: 영문 숫자체는 날짜로 잘 안 읽힘) */
+  date: string;
   weekday: string;
   time: string;
+  /** 회차 이름 */
+  round: string;
   /** 문장 속 표기 */
   label: string;
   short: string;
@@ -20,9 +22,10 @@ export const rsvpSessions: {
 }[] = [
   {
     id: "2026-12-19",
-    day: "12.19",
-    weekday: "SAT",
-    time: "14:00",
+    date: "12월 19일",
+    weekday: "토요일",
+    time: "오후 2시",
+    round: "1회차",
     label: "12월 19일(토) 오후 2시",
     short: "12월 19일",
     startsAt: "2026-12-19T14:00:00+09:00",
@@ -30,9 +33,10 @@ export const rsvpSessions: {
   },
   {
     id: "2026-12-26",
-    day: "12.26",
-    weekday: "SAT",
-    time: "14:00",
+    date: "12월 26일",
+    weekday: "토요일",
+    time: "오후 2시",
+    round: "2회차",
     label: "12월 26일(토) 오후 2시",
     short: "12월 26일",
     startsAt: "2026-12-26T14:00:00+09:00",
@@ -45,13 +49,17 @@ export const rsvpVenue = {
   note: "상세 위치는 예약하신 연락처로 안내드립니다.",
 } as const;
 
+/** 첫 화면에서 날짜를 누르면 예약 칸에 그 날짜를 골라 두라고 알리는 화면 안 이벤트 이름 */
+export const RSVP_PICK_EVENT = "rsvp:pick";
+
 /** 남은 자리가 이 수 이하이면 '마감 임박'으로 표시 */
 export const RSVP_LOW_SEATS = 5;
 
 export const rsvpCopy = {
   eyebrow: "VIP Private Invitation",
-  display: ["Private", "Invitation"],
-  headline: ["황유정 대표가 직접 모시는", "프라이빗 세미나에 초대합니다"],
+  /** 메인 문구(사용자 지정) */
+  headline: ["2027,", "어떤 부동산에", "투자해야 되는가?"],
+  invite: ["황유정 대표가 직접 모시는", "프라이빗 세미나에 초대합니다"],
   sub: "세미나에 등록해 주신 분들께만 보내 드리는 초대장입니다. 성수·강남·용산 상급지에서 저평가되었다고 판단한 물건을, 근거와 위험 요소까지 함께 설명드립니다.",
   scarcity: "회차마다 15명만 모시며, 좌석은 예약 순서대로 마감됩니다.",
   reserveTitle: "참석하실 날짜를 골라 주세요",
