@@ -50,6 +50,9 @@ export default async function AdminPage({
           </p>
         </div>
         <div className="flex items-center gap-3">
+          <Link href="/admin/rsvp" className="rounded-sm border border-ink px-4 py-2 text-sm font-bold">
+            프라이빗 세미나 예약
+          </Link>
           <a
             href={`/admin/export${filtersToQuery(f)}`}
             className="rounded-sm bg-navy px-4 py-2 text-sm font-bold text-ivory hover:bg-navy-2"

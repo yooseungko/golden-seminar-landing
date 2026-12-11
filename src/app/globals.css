@@ -100,3 +100,18 @@ body {
     50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
   }
 }
+
+/* 초대장(/rsvp): 실시간 좌석 표시 점 */
+@media (prefers-reduced-motion: no-preference) {
+  .rsvp-live::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--color-success);
+    animation: rsvp-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes rsvp-ping {
+    75%, 100% { transform: scale(2.4); opacity: 0; }
+  }
+}

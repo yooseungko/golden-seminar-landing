@@ -14,6 +14,7 @@ import {
   sessionCookieOptions,
 } from "@/lib/server/adminAuth";
 import { deleteRegistration } from "@/lib/server/registrations";
+import { deleteRsvp } from "@/lib/server/rsvp";
 
 export type LoginState = { error?: string };
 
@@ -46,4 +47,13 @@ export async function removeRegistration(formData: FormData) {
   if (!UUID_RE.test(id)) return;
   await deleteRegistration(id);
   revalidatePath("/admin");
+}
+
+/** 프라이빗 세미나 좌석 예약 취소(좌석이 다시 열린다). */
+export async function cancelRsvp(formData: FormData) {
+  if (!(await isAdmin())) redirect("/admin/rsvp");
+  const id = String(formData.get("id") ?? "");
+  if (!UUID_RE.test(id)) return;
+  await deleteRsvp(id);
+  revalidatePath("/admin/rsvp");
 }

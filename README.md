@@ -53,3 +53,14 @@ npm run dev                  # http://localhost:3000
 - JSON-LD: RealEstateAgent + WebSite (+ Event, 확정 시)
 - 연출 이미지 `public/images/*.webp`(나노바나나 생성, 실존 인물·단지 아님, 원본 webp 를 next/image 가 AVIF/WebP 로 변환), 대표 사진 `speaker.webp` 는 실제 사진만 넣는다
 - `next/font` 자체 호스팅, 정적 생성(SSG)
+
+## 프라이빗 세미나 초대장 `/rsvp`
+
+/admin 에 등록된 고객에게 문자로 보내는 VIP 초대장. 고객이 두 회차(12월 19일·26일 토 오후 2시, 성수동 사무실 2층) 중 하나를 골라 좌석을 예약한다.
+
+- 회차·정원(회차별 15명)의 기준은 DB `seminar_sessions`. 화면 문구는 `src/content/rsvp.ts`
+- 예약은 `POST /api/rsvp` → DB 함수 `reserve_seminar_seat()` 한 곳에서만 넣는다. 회차 행을 `FOR UPDATE` 로 잠그고 남은 자리를 센 뒤 넣으므로 동시에 몰려도 정원을 넘지 않는다. 한 번호 = 한 예약(다른 날짜로 다시 예약하면 옮겨진다), 동반 1명까지(좌석 2석)
+- 남은 자리: `GET /api/rsvp`(화면이 15초마다 다시 읽음). 5석 이하이면 '마감 임박'
+- 관리자 `/admin/rsvp`: 회차별 명단·남은 자리·예약 취소·CSV. 같은 번호로 /admin 에 신청한 기록이 있으면 '등록 고객'
+- 스키마: `supabase/migrations/0002_seminar_rsvps.sql`. 수동 마감은 `update seminar_sessions set is_open = false where id = '2026-12-19'`
+- 검색 비노출(noindex). Supabase 환경변수가 없는 미리보기 배포에서는 정원 그대로 보이고 예약은 저장되지 않는다
