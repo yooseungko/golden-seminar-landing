@@ -45,7 +45,7 @@ export const rsvpSessions: {
 ];
 
 export const rsvpVenue = {
-  name: "서울특별시 성동구 성덕정길 17, 101호 (성수동1가)",
+  name: "서울특별시 성동구 성덕정길 17, 101호 (성수동1가) 2층",
   note: "상세 위치는 예약하신 연락처로 안내드립니다.",
 } as const;
 
