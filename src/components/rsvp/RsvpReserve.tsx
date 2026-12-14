@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { trackEvent } from "@/lib/track";
-import { RSVP_CONSENT_SUMMARY, RSVP_LOW_SEATS, RSVP_PICK_EVENT, rsvpCopy, rsvpSessions, rsvpVenue } from "@/content/rsvp";
+import { RSVP_CONSENT_SUMMARY, RSVP_LOW_SEATS, RSVP_PICK_EVENT, RSVP_SHOW_REMAINING, rsvpCopy, rsvpSessions, rsvpVenue } from "@/content/rsvp";
 import type { SessionAvailability } from "@/lib/rsvp-types";
 import { refreshAvailability, useAvailability, type AvailabilityState } from "./useAvailability";
 import { MobileReserveBar } from "./SeatSummary";
@@ -142,7 +142,7 @@ export function RsvpReserve({ initial }: { initial: AvailabilityState }) {
     <div ref={rootRef} className="scroll-mt-24">
       {avail.mode === "preview" && (
         <p className="mb-6 rounded-sm border border-bronze/40 bg-paper px-4 py-3 text-sm text-ink-2">
-          미리보기 화면입니다. 남은 자리는 정원 그대로 보이고, 예약은 저장되지 않습니다. 운영 사이트(goldenestate.kr/rsvp)에서만 실제로 예약됩니다.
+          미리보기 화면입니다. 예약은 저장되지 않습니다. 운영 사이트(goldenestate.kr/rsvp)에서만 실제로 예약됩니다.
         </p>
       )}
 
@@ -156,7 +156,7 @@ export function RsvpReserve({ initial }: { initial: AvailabilityState }) {
               <p className="text-sm font-medium text-ink">
                 날짜 선택 <span className="text-bronze">*</span>
               </p>
-              <LiveBadge error={avail.error} />
+              {RSVP_SHOW_REMAINING && <LiveBadge error={avail.error} />}
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 md:gap-5">
               {rsvpSessions.map((cfg) => (
@@ -325,7 +325,7 @@ function SessionCard({
         disabled={soldOut}
         onChange={onSelect}
         className="sr-only"
-        aria-describedby={`seats-${cfg.id}`}
+        aria-describedby={RSVP_SHOW_REMAINING ? `seats-${cfg.id}` : undefined}
       />
       <span className="flex items-center justify-between gap-2">
         <span className={`text-xs font-semibold sm:text-[13px] ${checked ? "text-bronze-soft" : "text-bronze"}`}>{cfg.round}</span>
@@ -341,24 +341,26 @@ function SessionCard({
         {cfg.weekday} {cfg.time}
       </span>
 
-      <span id={`seats-${cfg.id}`} className={`mt-4 block border-t pt-3.5 ${checked ? "border-ivory/20" : "border-line"}`}>
-        <span className="flex items-baseline justify-between gap-2">
-          <span className={`text-xs ${sub}`}>남은 자리</span>
-          <span className="tabular-nums">
-            {unknown ? (
-              <span className={`text-sm ${sub}`}>확인 중</span>
-            ) : (
-              <>
-                <span className={`text-xl font-bold sm:text-2xl ${low ? (checked ? "text-bronze-soft" : "text-bronze") : ""}`}>
-                  {soldOut ? 0 : remaining}석
-                </span>
-                <span className={`ml-1 text-xs ${sub}`}>/ {capacity}석</span>
-              </>
-            )}
+      {RSVP_SHOW_REMAINING && (
+        <span id={`seats-${cfg.id}`} className={`mt-4 block border-t pt-3.5 ${checked ? "border-ivory/20" : "border-line"}`}>
+          <span className="flex items-baseline justify-between gap-2">
+            <span className={`text-xs ${sub}`}>남은 자리</span>
+            <span className="tabular-nums">
+              {unknown ? (
+                <span className={`text-sm ${sub}`}>확인 중</span>
+              ) : (
+                <>
+                  <span className={`text-xl font-bold sm:text-2xl ${low ? (checked ? "text-bronze-soft" : "text-bronze") : ""}`}>
+                    {soldOut ? 0 : remaining}석
+                  </span>
+                  <span className={`ml-1 text-xs ${sub}`}>/ {capacity}석</span>
+                </>
+              )}
+            </span>
           </span>
+          <SeatBar capacity={capacity} remaining={soldOut ? 0 : remaining} muted={unknown} onDark={checked} />
         </span>
-        <SeatBar capacity={capacity} remaining={soldOut ? 0 : remaining} muted={unknown} onDark={checked} />
-      </span>
+      )}
 
       {/* 버튼처럼 보이는 선택 표시 */}
       <span
@@ -439,7 +441,7 @@ function Confirmation({ done, remaining, onAgain }: { done: Done; remaining: num
       </dl>
       <p className="mt-6 text-sm leading-relaxed text-ink-2">
         {rsvpVenue.note}
-        {typeof remaining === "number" && !done.preview && (
+        {RSVP_SHOW_REMAINING && typeof remaining === "number" && !done.preview && (
           <span className="mt-1 block text-xs text-muted">
             이 회차 남은 자리 {remaining}석
           </span>
