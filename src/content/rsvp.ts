@@ -52,6 +52,12 @@ export const rsvpVenue = {
 /** 첫 화면에서 날짜를 누르면 예약 칸에 그 날짜를 골라 두라고 알리는 화면 안 이벤트 이름 */
 export const RSVP_PICK_EVENT = "rsvp:pick";
 
+/**
+ * 회차별 남은 좌석 수를 초대장에 보여 줄지(사용자 요청으로 12/14부터 숨김).
+ * 숨겨도 정원 15명 선착순 마감, '마감'·'마감 임박' 표시는 그대로 동작한다. true 로 바꾸면 다시 보인다.
+ */
+export const RSVP_SHOW_REMAINING = false;
+
 /** 남은 자리가 이 수 이하이면 '마감 임박'으로 표시 */
 export const RSVP_LOW_SEATS = 5;
 
