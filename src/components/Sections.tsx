@@ -376,7 +376,7 @@ export function Seminar({ no }: { no: number }) {
     ["참가비", `${seminar.fee}(계약 시 제외)`],
     ["신청 마감", seminar.deadlineLabel],
   ];
-  const tbd = ["일시", "장소", "정원", "신청 마감"];
+  const tbd = ["정원", "신청 마감"];
   return (
     <Chapter
       id="seminar"
@@ -430,6 +430,7 @@ export function Seminar({ no }: { no: number }) {
               <dd className="text-base">
                 {v}
                 {!seminar.confirmed && tbd.includes(k) && <TBD />}
+                {k === "장소" && <span className="mt-1 block text-sm text-muted">{seminar.venueNote}</span>}
               </dd>
             </div>
           ))}
